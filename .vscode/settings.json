@@ -1,0 +1,11 @@
+{ 
+    "terminal.integrated.automationProfile.windows": {
+        "path": "C:\\Windows\\System32\\cmd.exe",
+        "args": []
+    },
+    "python.analysis.extraPaths": [
+        "C:\\Users\\44942\\.kendryte\\k230_canmv_stubs\\957229d3e7a7d98c6e572b342c4210ec7241fd34"
+    ],
+    "python.analysis.stubPath": "C:\\Users\\44942\\.kendryte\\k230_canmv_pylance\\59ab799f8892ec56\\typings",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}

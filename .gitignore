@@ -1,0 +1,8 @@
+/Objects/
+/tmp/
+/.github/modernize/
+*.uvguix.*
+*.bak
+*.0000
+*.log
+*.log.lock

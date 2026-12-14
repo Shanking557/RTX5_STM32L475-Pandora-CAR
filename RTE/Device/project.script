@@ -1,0 +1,4 @@
+load STM32L476VETx 
+project name STCubeGenerated 
+project toolchain "MDK-ARM V5" 
+project path "C:\Users\lenovo\Desktop\RTX5_STM32L476\RTE\Device\STM32L476VETx\" 
