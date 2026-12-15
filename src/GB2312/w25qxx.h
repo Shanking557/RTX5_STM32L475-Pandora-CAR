@@ -12,22 +12,22 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	W25QXX QSPIÇı¶¯´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	W25QXX QSPIé©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
 
-//W25XÏµÁĞ/QÏµÁĞĞ¾Æ¬ÁĞ±í	   
+//W25Xç³»åˆ—/Qç³»åˆ—èŠ¯ç‰‡åˆ—è¡¨
 //W25Q80  ID  0XEF13
 //W25Q16  ID  0XEF14
 //W25Q32  ID  0XEF15
@@ -48,10 +48,10 @@
 #define NM25Q128	0X5217
 #define NM25Q256 	0X5218
 
-extern u16 W25QXX_TYPE;					//¶¨ÒåW25QXXĞ¾Æ¬ĞÍºÅ		   
+extern u16 W25QXX_TYPE;					//å®šä¹‰W25QXXèŠ¯ç‰‡å‹å·
  
 ////////////////////////////////////////////////////////////////////////////////// 
-//Ö¸Áî±í
+//æŒ‡ä»¤è¡¨
 #define W25X_WriteEnable		0x06 
 #define W25X_WriteDisable		0x04 
 #define W25X_ReadStatusReg1		0x05 
@@ -78,17 +78,17 @@ extern u16 W25QXX_TYPE;					//¶¨ÒåW25QXXĞ¾Æ¬ĞÍºÅ
 #define W25X_EnterQPIMode       0x38
 #define W25X_ExitQPIMode        0xFF
 
-void W25QXX_Init(void);					//³õÊ¼»¯W25QXX
-u16  W25QXX_ReadID(void);  	    		//¶ÁÈ¡FLASH ID
-u8 W25QXX_ReadSR(u8 regno);             //¶ÁÈ¡×´Ì¬¼Ä´æÆ÷ 
-void W25QXX_4ByteAddr_Enable(void);     //Ê¹ÄÜ4×Ö½ÚµØÖ·Ä£Ê½
-void W25QXX_Write_SR(u8 regno,u8 sr);   //Ğ´×´Ì¬¼Ä´æÆ÷
-void W25QXX_Write_Enable(void);  		//Ğ´Ê¹ÄÜ 
-void W25QXX_Write_Disable(void);		//Ğ´±£»¤
-void W25QXX_Write_NoCheck(u8* pBuffer,u32 WriteAddr,u16 NumByteToWrite);//Ğ´flash,²»Ğ£Ñé
-void W25QXX_Read(u8* pBuffer,u32 ReadAddr,u16 NumByteToRead);   //¶ÁÈ¡flash
-void W25QXX_Write(u8* pBuffer,u32 WriteAddr,u16 NumByteToWrite);//Ğ´Èëflash
-void W25QXX_Erase_Chip(void);    	  	//ÕûÆ¬²Á³ı
-void W25QXX_Erase_Sector(u32 Dst_Addr);	//ÉÈÇø²Á³ı
-void W25QXX_Wait_Busy(void);           	//µÈ´ı¿ÕÏĞ
+void W25QXX_Init(void);					//åˆå§‹åŒ–W25QXX
+u16  W25QXX_ReadID(void);  	    		//è¯»å–FLASH ID
+u8 W25QXX_ReadSR(u8 regno);             //è¯»å–çŠ¶æ€å¯„å­˜å™¨
+void W25QXX_4ByteAddr_Enable(void);     //ä½¿èƒ½4å­—èŠ‚åœ°å€æ¨¡å¼
+void W25QXX_Write_SR(u8 regno,u8 sr);   //å†™çŠ¶æ€å¯„å­˜å™¨
+void W25QXX_Write_Enable(void);  		//å†™ä½¿èƒ½
+void W25QXX_Write_Disable(void);		//å†™ä¿æŠ¤
+void W25QXX_Write_NoCheck(u8* pBuffer,u32 WriteAddr,u16 NumByteToWrite);//å†™flash,ä¸æ ¡éªŒ
+void W25QXX_Read(u8* pBuffer,u32 ReadAddr,u16 NumByteToRead);   //è¯»å–flash
+void W25QXX_Write(u8* pBuffer,u32 WriteAddr,u16 NumByteToWrite);//å†™å…¥flash
+void W25QXX_Erase_Chip(void);    	  	//æ•´ç‰‡æ“¦é™¤
+void W25QXX_Erase_Sector(u32 Dst_Addr);	//æ‰‡åŒºæ“¦é™¤
+void W25QXX_Wait_Busy(void);           	//ç­‰å¾…ç©ºé—²
 #endif

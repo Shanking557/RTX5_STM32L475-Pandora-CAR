@@ -1,18 +1,18 @@
 #include "car.h"
 
-// »ñÈ¡°´¼ü×´Ì¬ÈÎÎñ
+// è·å–æŒ‰é”®çŠ¶æ€ä»»åŠ¡
 void key_GetNum_task(void* param)
 {
 	while(1)
 	{
 		if(HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin) == GPIO_PIN_RESET)
 		{
-			osDelay(20);// Ïû¶¶
-			if(HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin) == GPIO_PIN_RESET)// ¿´¿´ÊÇ²»ÊÇÕæµÄ°´ÏÂ
+			osDelay(20);// æ¶ˆæŠ–
+			if(HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin) == GPIO_PIN_RESET)// çœ‹çœ‹æ˜¯ä¸æ˜¯çœŸçš„æŒ‰ä¸‹
 			{
 				while(HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin) == GPIO_PIN_RESET)
 				{
-					osDelay(1);// µÈ´ıÊÍ·Å°´¼ü
+					osDelay(1);// ç­‰å¾…é‡Šæ”¾æŒ‰é”®
 				}
 				osSemaphoreRelease(Key0_Semaphore);
 			}

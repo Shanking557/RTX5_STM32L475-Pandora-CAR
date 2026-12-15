@@ -6,30 +6,30 @@
 #include "math.h"
 #include "stdlib.h"
 
-#define MOTOR_LEFT 0 // ×ó±ßµÄÂÖ×Ó
-#define MOTOR_RIGHT 1 // ÓÒ±ßµÄÂÖ×Ó
+#define MOTOR_LEFT 0 // å·¦è¾¹çš„è½®å­
+#define MOTOR_RIGHT 1 // å³è¾¹çš„è½®å­
 
-// µç»úPID²ÎÊı
+// ç”µæœºPIDå‚æ•°
 #define KP_MOTOR 0.22
 #define KI_MOTOR 0
 #define KD_MOTOR 0
 
-#define MOTOR_PWM_PSC 80 - 1 // Ô¤·ÖÆµÖµ
-#define MOTOR_PWM_ARR 1000 - 1 // ×Ô¶¯ÖØ×°Öµ
+#define MOTOR_PWM_PSC 80 - 1 // é¢„åˆ†é¢‘å€¼
+#define MOTOR_PWM_ARR 1000 - 1 // è‡ªåŠ¨é‡è£…å€¼
 
-// µç»úÔËĞĞ×´Ì¬ÀàĞÍ
+// ç”µæœºè¿è¡ŒçŠ¶æ€ç±»å‹
 typedef enum
 {
-	MOTOR_State_Stop = 0, // µç»úÍ£Ö¹×´Ì¬
-	MOTOR_State_Running, // µç»úÔËĞĞ×´Ì¬
-	MOTOR_State_Prestart, // µç»úÔ¤Æô¶¯×´Ì¬
-	MOTOR_State_Crossing // Ğ¡³µÅöµ½Ê®×ÖÂ·¿ÚµÄµç»ú×´Ì¬
+	MOTOR_State_Stop = 0, // ç”µæœºåœæ­¢çŠ¶æ€
+	MOTOR_State_Running, // ç”µæœºè¿è¡ŒçŠ¶æ€
+	MOTOR_State_Prestart, // ç”µæœºé¢„å¯åŠ¨çŠ¶æ€
+	MOTOR_State_Crossing // å°è½¦ç¢°åˆ°åå­—è·¯å£çš„ç”µæœºçŠ¶æ€
 }Motor_State;
 
-// µç»ú¿ØÖÆ½á¹¹Ìå
+// ç”µæœºæ§åˆ¶ç»“æ„ä½“
 typedef struct
 {
-	Motor_State motor_state; // µç»ú×´Ì¬
+	Motor_State motor_state; // ç”µæœºçŠ¶æ€
 }Motor_Control_Typedef;
 
 extern TIM_HandleTypeDef htim15;

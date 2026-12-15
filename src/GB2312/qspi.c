@@ -10,47 +10,47 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	QSPIÇı¶¯´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	QSPIé©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
-QSPI_HandleTypeDef QSPI_Handler;    //QSPI¾ä±ú
+QSPI_HandleTypeDef QSPI_Handler;    //QSPIå¥æŸ„
 
 /**
- * @brief	QSPI³õÊ¼»¯´úÂë£¬ÅäÖÃ³ÉÖ÷»úÄ£Ê½
+ * @brief	QSPIåˆå§‹åŒ–ä»£ç ï¼Œé…ç½®æˆä¸»æœºæ¨¡å¼
  *
  * @param   void
  *
- * @return  u8	0:³õÊ¼»¯³É¹¦£»1:³õÊ¼»¯Ê§°Ü
+ * @return  u8	0:åˆå§‹åŒ–æˆåŠŸï¼›1:åˆå§‹åŒ–å¤±è´¥
  */
 u8 QSPI_Init(void)
 {
     QSPI_Handler.Instance = QUADSPI;                        //QSPI
-    QSPI_Handler.Init.ClockPrescaler = 0;                   //QPSI·ÖÆµ±È£¬W25Q128×î´óÆµÂÊÎª104M£¬
-    //ËùÒÔ´Ë´¦Ó¦¸ÃÎª0£¬QSPIÆµÂÊ¾ÍÎª80/(0+1)=40MHZ
-    QSPI_Handler.Init.FifoThreshold = 4;                    //FIFOãĞÖµÎª4¸ö×Ö½Ú
-    QSPI_Handler.Init.SampleShifting = QSPI_SAMPLE_SHIFTING_HALFCYCLE; //²ÉÑùÒÆÎ»°ë¸öÖÜÆÚ(DDRÄ£Ê½ÏÂ,±ØĞëÉèÖÃÎª0)
-    QSPI_Handler.Init.FlashSize = POSITION_VAL(0x1000000) - 1; //SPI FLASH´óĞ¡£¬W25Q128´óĞ¡Îª16M×Ö½Ú
-    QSPI_Handler.Init.ChipSelectHighTime = QSPI_CS_HIGH_TIME_4_CYCLE; //Æ¬Ñ¡¸ßµçÆ½Ê±¼äÎª4¸öÊ±ÖÓ(12.5*4=50ns),¼´ÊÖ²áÀïÃæµÄtSHSL²ÎÊı
-    QSPI_Handler.Init.ClockMode = QSPI_CLOCK_MODE_0;        //Ä£Ê½0
-    if(HAL_QSPI_Init(&QSPI_Handler) == HAL_OK) return 0;    //QSPI³õÊ¼»¯³É¹¦
+    QSPI_Handler.Init.ClockPrescaler = 0;                   //QPSIåˆ†é¢‘æ¯”ï¼ŒW25Q128æœ€å¤§é¢‘ç‡ä¸º104Mï¼Œ
+    //æ‰€ä»¥æ­¤å¤„åº”è¯¥ä¸º0ï¼ŒQSPIé¢‘ç‡å°±ä¸º80/(0+1)=40MHZ
+    QSPI_Handler.Init.FifoThreshold = 4;                    //FIFOé˜ˆå€¼ä¸º4ä¸ªå­—èŠ‚
+    QSPI_Handler.Init.SampleShifting = QSPI_SAMPLE_SHIFTING_HALFCYCLE; //é‡‡æ ·ç§»ä½åŠä¸ªå‘¨æœŸ(DDRæ¨¡å¼ä¸‹,å¿…é¡»è®¾ç½®ä¸º0)
+    QSPI_Handler.Init.FlashSize = POSITION_VAL(0x1000000) - 1; //SPI FLASHå¤§å°ï¼ŒW25Q128å¤§å°ä¸º16Må­—èŠ‚
+    QSPI_Handler.Init.ChipSelectHighTime = QSPI_CS_HIGH_TIME_4_CYCLE; //ç‰‡é€‰é«˜ç”µå¹³æ—¶é—´ä¸º4ä¸ªæ—¶é’Ÿ(12.5*4=50ns),å³æ‰‹å†Œé‡Œé¢çš„tSHSLå‚æ•°
+    QSPI_Handler.Init.ClockMode = QSPI_CLOCK_MODE_0;        //æ¨¡å¼0
+    if(HAL_QSPI_Init(&QSPI_Handler) == HAL_OK) return 0;    //QSPIåˆå§‹åŒ–æˆåŠŸ
     else return 1;
 }
-//// CubeMXÉú³ÉÁË
+//// CubeMXç”Ÿæˆäº†
 ///**
-// * @brief	QSPIµ×²ãÇı¶¯,Òı½ÅÅäÖÃ£¬Ê±ÖÓÊ¹ÄÜ
+// * @brief	QSPIåº•å±‚é©±åŠ¨,å¼•è„šé…ç½®ï¼Œæ—¶é’Ÿä½¿èƒ½
 // *
-// * @param   hqspi	QSPI¾ä±ú
+// * @param   hqspi	QSPIå¥æŸ„
 // *
 // * @return  void
 // */
@@ -58,8 +58,8 @@ u8 QSPI_Init(void)
 //{
 //    GPIO_InitTypeDef GPIO_InitStruct;
 
-//    __HAL_RCC_QSPI_CLK_ENABLE();        //Ê¹ÄÜQSPIÊ±ÖÓ
-//    __HAL_RCC_GPIOE_CLK_ENABLE();       //Ê¹ÄÜGPIOEÊ±ÖÓ
+//    __HAL_RCC_QSPI_CLK_ENABLE();        //ä½¿èƒ½QSPIæ—¶é’Ÿ
+//    __HAL_RCC_GPIOE_CLK_ENABLE();       //ä½¿èƒ½GPIOEæ—¶é’Ÿ
 
 //    /**QUADSPI GPIO Configuration
 //    PE10     ------> QUADSPI_CLK
@@ -79,15 +79,15 @@ u8 QSPI_Init(void)
 //}
 
 /**
- * @brief	QSPI·¢ËÍÃüÁî
+ * @brief	QSPIå‘é€å‘½ä»¤
  *
- * @param   instruction		Òª·¢ËÍµÄÖ¸Áî
- * @param   address			·¢ËÍµ½µÄÄ¿µÄµØÖ·
- * @param   dummyCycles		¿ÕÖ¸ÁîÖÜÆÚÊı
- * @param   instructionMode	Ö¸ÁîÄ£Ê½;QSPI_INSTRUCTION_NONE,QSPI_INSTRUCTION_1_LINE,QSPI_INSTRUCTION_2_LINE,QSPI_INSTRUCTION_4_LINE
- * @param   addressMode		µØÖ·Ä£Ê½; QSPI_ADDRESS_NONE,QSPI_ADDRESS_1_LINE,QSPI_ADDRESS_2_LINE,QSPI_ADDRESS_4_LINE
- * @param   addressSize		µØÖ·³¤¶È;QSPI_ADDRESS_8_BITS,QSPI_ADDRESS_16_BITS,QSPI_ADDRESS_24_BITS,QSPI_ADDRESS_32_BITS
- * @param   dataMode		Êı¾İÄ£Ê½; QSPI_DATA_NONE,QSPI_DATA_1_LINE,QSPI_DATA_2_LINE,QSPI_DATA_4_LINE
+ * @param   instruction		è¦å‘é€çš„æŒ‡ä»¤
+ * @param   address			å‘é€åˆ°çš„ç›®çš„åœ°å€
+ * @param   dummyCycles		ç©ºæŒ‡ä»¤å‘¨æœŸæ•°
+ * @param   instructionMode	æŒ‡ä»¤æ¨¡å¼;QSPI_INSTRUCTION_NONE,QSPI_INSTRUCTION_1_LINE,QSPI_INSTRUCTION_2_LINE,QSPI_INSTRUCTION_4_LINE
+ * @param   addressMode		åœ°å€æ¨¡å¼; QSPI_ADDRESS_NONE,QSPI_ADDRESS_1_LINE,QSPI_ADDRESS_2_LINE,QSPI_ADDRESS_4_LINE
+ * @param   addressSize		åœ°å€é•¿åº¦;QSPI_ADDRESS_8_BITS,QSPI_ADDRESS_16_BITS,QSPI_ADDRESS_24_BITS,QSPI_ADDRESS_32_BITS
+ * @param   dataMode		æ•°æ®æ¨¡å¼; QSPI_DATA_NONE,QSPI_DATA_1_LINE,QSPI_DATA_2_LINE,QSPI_DATA_4_LINE
  *
  * @return  void
  */
@@ -95,44 +95,44 @@ void QSPI_Send_CMD(u32 instruction, u32 address, u32 dummyCycles, u32 instructio
 {
     QSPI_CommandTypeDef Cmdhandler;
 
-    Cmdhandler.Instruction = instruction;                 	//Ö¸Áî
-    Cmdhandler.Address = address;                            	//µØÖ·
-    Cmdhandler.DummyCycles = dummyCycles;                   //ÉèÖÃ¿ÕÖ¸ÁîÖÜÆÚÊı
-    Cmdhandler.InstructionMode = instructionMode;				//Ö¸ÁîÄ£Ê½
-    Cmdhandler.AddressMode = addressMode;   					//µØÖ·Ä£Ê½
-    Cmdhandler.AddressSize = addressSize;   					//µØÖ·³¤¶È
-    Cmdhandler.DataMode = dataMode;             				//Êı¾İÄ£Ê½
-    Cmdhandler.SIOOMode = QSPI_SIOO_INST_EVERY_CMD;       	//Ã¿´Î¶¼·¢ËÍÖ¸Áî
-    Cmdhandler.AlternateByteMode = QSPI_ALTERNATE_BYTES_NONE; //ÎŞ½»Ìæ×Ö½Ú
-    Cmdhandler.DdrMode = QSPI_DDR_MODE_DISABLE;           	//¹Ø±ÕDDRÄ£Ê½
+    Cmdhandler.Instruction = instruction;                 	//æŒ‡ä»¤
+    Cmdhandler.Address = address;                            	//åœ°å€
+    Cmdhandler.DummyCycles = dummyCycles;                   //è®¾ç½®ç©ºæŒ‡ä»¤å‘¨æœŸæ•°
+    Cmdhandler.InstructionMode = instructionMode;				//æŒ‡ä»¤æ¨¡å¼
+    Cmdhandler.AddressMode = addressMode;   					//åœ°å€æ¨¡å¼
+    Cmdhandler.AddressSize = addressSize;   					//åœ°å€é•¿åº¦
+    Cmdhandler.DataMode = dataMode;             				//æ•°æ®æ¨¡å¼
+    Cmdhandler.SIOOMode = QSPI_SIOO_INST_EVERY_CMD;       	//æ¯æ¬¡éƒ½å‘é€æŒ‡ä»¤
+    Cmdhandler.AlternateByteMode = QSPI_ALTERNATE_BYTES_NONE; //æ— äº¤æ›¿å­—èŠ‚
+    Cmdhandler.DdrMode = QSPI_DDR_MODE_DISABLE;           	//å…³é—­DDRæ¨¡å¼
     Cmdhandler.DdrHoldHalfCycle = QSPI_DDR_HHC_ANALOG_DELAY;
     HAL_QSPI_Command(&QSPI_Handler, &Cmdhandler, 5000);
 }
 /**
- * @brief	QSPI½ÓÊÕÖ¸¶¨³¤¶ÈµÄÊı¾İ
+ * @brief	QSPIæ¥æ”¶æŒ‡å®šé•¿åº¦çš„æ•°æ®
  *
- * @param   buf				½ÓÊÕÊı¾İ»º³åÇøÊ×µØÖ·
- * @param   datalen			Òª´«ÊäµÄÊı¾İ³¤¶È
+ * @param   buf				æ¥æ”¶æ•°æ®ç¼“å†²åŒºé¦–åœ°å€
+ * @param   datalen			è¦ä¼ è¾“çš„æ•°æ®é•¿åº¦
  *
- * @return  u8				0:Õı³£;ÆäËû:´íÎó´úÂë
+ * @return  u8				0:æ­£å¸¸;å…¶ä»–:é”™è¯¯ä»£ç 
  */
 u8 QSPI_Receive(u8* buf, u32 datalen)
 {
-    QSPI_Handler.Instance->DLR = datalen - 1;                       //ÅäÖÃÊı¾İ³¤¶È
-    if(HAL_QSPI_Receive(&QSPI_Handler, buf, 5000) == HAL_OK) return 0; //½ÓÊÕÊı¾İ
+    QSPI_Handler.Instance->DLR = datalen - 1;                       //é…ç½®æ•°æ®é•¿åº¦
+    if(HAL_QSPI_Receive(&QSPI_Handler, buf, 5000) == HAL_OK) return 0; //æ¥æ”¶æ•°æ®
     else return 1;
 }
 /**
- * @brief	QSPI·¢ËÍÖ¸¶¨³¤¶ÈµÄÊı¾İ
+ * @brief	QSPIå‘é€æŒ‡å®šé•¿åº¦çš„æ•°æ®
  *
- * @param   buf				·¢ËÍÊı¾İ»º³åÇøÊ×µØÖ·
- * @param   datalen			Òª´«ÊäµÄÊı¾İ³¤¶È
+ * @param   buf				å‘é€æ•°æ®ç¼“å†²åŒºé¦–åœ°å€
+ * @param   datalen			è¦ä¼ è¾“çš„æ•°æ®é•¿åº¦
  *
- * @return  u8				0:Õı³£;ÆäËû:´íÎó´úÂë
+ * @return  u8				0:æ­£å¸¸;å…¶ä»–:é”™è¯¯ä»£ç 
  */
 u8 QSPI_Transmit(u8* buf, u32 datalen)
 {
-    QSPI_Handler.Instance->DLR = datalen - 1;                        //ÅäÖÃÊı¾İ³¤¶È
-    if(HAL_QSPI_Transmit(&QSPI_Handler, buf, 5000) == HAL_OK) return 0; //·¢ËÍÊı¾İ
+    QSPI_Handler.Instance->DLR = datalen - 1;                        //é…ç½®æ•°æ®é•¿åº¦
+    if(HAL_QSPI_Transmit(&QSPI_Handler, buf, 5000) == HAL_OK) return 0; //å‘é€æ•°æ®
     else return 1;
 }

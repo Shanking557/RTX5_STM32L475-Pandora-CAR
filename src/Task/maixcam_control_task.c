@@ -1,5 +1,5 @@
-// maixcam´®¿ÚÍ¨ĞÅ
-// Êı¾İ°ü¸ñÊ½(Àı):0.97e 0.40c 0.05b 0.02a 0.01d\r\n
+// maixcamä¸²å£é€šä¿¡
+// æ•°æ®åŒ…æ ¼å¼(ä¾‹):0.97e 0.40c 0.05b 0.02a 0.01d\r\n
 #include "maixcam.h"
 #include "car.h"
 #define USART_Initialization		USART_3_Initialization
@@ -12,46 +12,46 @@
 
 uint8_t maixcam_rx_byte;
 uint16_t maixcam_rx_cnt = 0;
-uint16_t maixcam_confidence = 0;// ½ÓÊÕµ½Êı¾İµÄÖÃĞÅ¶È
-uint8_t maixcam_category = '?';// ½ÓÊÕµ½µÄÖ²ÎïµÄÖÖÀà a:½ğÖ¦ÓñÒ¶ b:¼ªÀûºì c:ÏÉÈËÇò d:±¡ºÉ²İ e:ÂÌÂÜ
-uint8_t last_category = '?';// ÉÏÒ»´Î¼ì²âµ½µÄÀà±ğ
-uint8_t filter_count = 1;// ÂË²¨¼ÆÊıÆ÷
-uint8_t process_complete_flag;// 1:½âÎöÍê³É 0:½âÎöÎ´Íê³É
+uint16_t maixcam_confidence = 0;// æ¥æ”¶åˆ°æ•°æ®çš„ç½®ä¿¡åº¦
+uint8_t maixcam_category = '?';// æ¥æ”¶åˆ°çš„æ¤ç‰©çš„ç§ç±» a:é‡‘æç‰å¶ b:å‰åˆ©çº¢ c:ä»™äººçƒ d:è–„è·è‰ e:ç»¿è
+uint8_t last_category = '?';// ä¸Šä¸€æ¬¡æ£€æµ‹åˆ°çš„ç±»åˆ«
+uint8_t filter_count = 1;// æ»¤æ³¢è®¡æ•°å™¨
+uint8_t process_complete_flag;// 1:è§£æå®Œæˆ 0:è§£ææœªå®Œæˆ
 
-void maixcam_Init(void)// ÉãÏñÍ·³õÊ¼»¯
+void maixcam_Init(void)// æ‘„åƒå¤´åˆå§‹åŒ–
 {
 	USART_Initialization();
 }
 
 //		USART_Send(USART_RxBuffer,rxCount);
-void maixcam_Control_task(void* param)// ÉãÏñÍ·¿ØÖÆÈÎÎñ
+void maixcam_Control_task(void* param)// æ‘„åƒå¤´æ§åˆ¶ä»»åŠ¡
 {
-	maixcam_Init();// ÉãÏñÍ·³õÊ¼»¯
+	maixcam_Init();// æ‘„åƒå¤´åˆå§‹åŒ–
 	int maixcam_rx_cnt=0;
 	
 	while(1)
 	{
-		maixcam_rx_cnt = USART_Receive(USART_RxBuffer, osWaitForever);// µÈ´ıÍêÕûÊı¾İ°ü
-		process_complete_flag = 0;// 1:½âÎöÍê³É 0:½âÎöÎ´Íê³É
-		// ¿ªÊ¼½âÎöÊı¾İ
-		if(maixcam_Enable_RX_flag == 1)// ¿ªÊ¼´¦ÀíÊı¾İ
+		maixcam_rx_cnt = USART_Receive(USART_RxBuffer, osWaitForever);// ç­‰å¾…å®Œæ•´æ•°æ®åŒ…
+		process_complete_flag = 0;// 1:è§£æå®Œæˆ 0:è§£ææœªå®Œæˆ
+		// å¼€å§‹è§£ææ•°æ®
+		if(maixcam_Enable_RX_flag == 1)// å¼€å§‹å¤„ç†æ•°æ®
 		{
-			for(int i = 4;i<maixcam_rx_cnt;i++)// i´Ó4¿ªÊ¼£¬·ÀÖ¹Êı×éÔ½½ç
+			for(int i = 4;i<maixcam_rx_cnt;i++)// iä»4å¼€å§‹ï¼Œé˜²æ­¢æ•°ç»„è¶Šç•Œ
 			{
 				uint8_t ch = USART_RxBuffer[i];
-				if(ch >= 'a' && ch <= 'e')// ·¢À´µÄÊı¾İ°ü£¬ÊÇ¸ù¾İÖÃĞÅ¶È½µĞòÅÅÁĞµÄ
+				if(ch >= 'a' && ch <= 'e')// å‘æ¥çš„æ•°æ®åŒ…ï¼Œæ˜¯æ ¹æ®ç½®ä¿¡åº¦é™åºæ’åˆ—çš„
 				{
 					if(USART_RxBuffer[i-3] == '.')
 					{
-						uint8_t part1 = USART_RxBuffer[i-4];// ÕûÊı²¿·Ö
-						uint8_t part2 = USART_RxBuffer[i-2];// Ğ¡ÊıµãºóµÚÒ»Î»
-						uint8_t part3 = USART_RxBuffer[i-1];// Ğ¡ÊıµãºóµÚ¶şÎ»
+						uint8_t part1 = USART_RxBuffer[i-4];// æ•´æ•°éƒ¨åˆ†
+						uint8_t part2 = USART_RxBuffer[i-2];// å°æ•°ç‚¹åç¬¬ä¸€ä½
+						uint8_t part3 = USART_RxBuffer[i-1];// å°æ•°ç‚¹åç¬¬äºŒä½
 						if(part1 >= '0' && part1 <= '9' && part2 >= '0' && part2 <= '9' && part3 >= '0' && part3 <= '9')
 						{
-							uint16_t temp_result = (part1 - '0')*100 + (part2 - '0')*10 + (part3 - '0');// Ö»ÓĞÈ«ÊÇÊı×Ö²Å¼ÆËã
-							if(temp_result >= 95)// ÖÃĞÅ¶È>=95%²Å½ÓÊÕ
+							uint16_t temp_result = (part1 - '0')*100 + (part2 - '0')*10 + (part3 - '0');// åªæœ‰å…¨æ˜¯æ•°å­—æ‰è®¡ç®—
+							if(temp_result >= 95)// ç½®ä¿¡åº¦>=95%æ‰æ¥æ”¶
 							{
-								// ÂË²¨²¿·Ö
+								// æ»¤æ³¢éƒ¨åˆ†
 								if(ch == last_category)
 								{
 									filter_count++;
@@ -65,7 +65,7 @@ void maixcam_Control_task(void* param)// ÉãÏñÍ·¿ØÖÆÈÎÎñ
 								{
 									maixcam_confidence = temp_result;
 									maixcam_category = ch;
-									process_complete_flag = 1;// ½âÎöÍê³É±êÖ¾Î»
+									process_complete_flag = 1;// è§£æå®Œæˆæ ‡å¿—ä½
 									break;
 								}
 							}
@@ -75,7 +75,7 @@ void maixcam_Control_task(void* param)// ÉãÏñÍ·¿ØÖÆÈÎÎñ
 			}
 		}
 		
-		// Çå¿Õ»º´æÇø
+		// æ¸…ç©ºç¼“å­˜åŒº
 		maixcam_rx_cnt = 0;
 		memset(USART_RxBuffer,0,MAIXCAM_BUFFER_SIZE);
 		

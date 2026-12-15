@@ -16,41 +16,41 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌÐòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßÐí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	ºº×ÖÏÔÊ¾ Çý¶¯´úÂë
- *	ÕýµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓÐ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖÝÊÐÐÇÒíµç×Ó¿Æ¼¼ÓÐÏÞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºŽå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	æ±‰å­—æ˜¾ç¤º é©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŽŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·žå¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
 
-// ¶¨ÒåÈ«¾Ö±äÁ¿£¬ÓÃÓÚ´æ´¢´ÓFlash¶Á³öÀ´µÄµØÖ·ÐÅÏ¢
+// å®šä¹‰å…¨å±€å˜é‡ï¼Œç”¨äºŽå­˜å‚¨ä»ŽFlashè¯»å‡ºæ¥çš„åœ°å€ä¿¡æ¯
 _font_info ftinfo;
 
 
 /**
- * @brief	³õÊ¼»¯×ÖÌå
+ * @brief	åˆå§‹åŒ–å­—ä½“
  *
  * @param   void
  *
- * @return  u8		0,×Ö¿âÍêºÃ£¬ÆäËû,×Ö¿â¶ªÊ§
+ * @return  u8		0,å­—åº“å®Œå¥½ï¼Œå…¶ä»–,å­—åº“ä¸¢å¤±
  */
 u8 font_init(void)
 {
     u8 t = 0;
     W25QXX_Init();
 
-    while(t < 10) //Á¬Ðø¶ÁÈ¡10´Î,¶¼ÊÇ´íÎó,ËµÃ÷È·ÊµÊÇÓÐÎÊÌâ,µÃ¸üÐÂ×Ö¿âÁË
+    while(t < 10) //è¿žç»­è¯»å–10æ¬¡,éƒ½æ˜¯é”™è¯¯,è¯´æ˜Žç¡®å®žæ˜¯æœ‰é—®é¢˜,å¾—æ›´æ–°å­—åº“äº†
     {
         t++;
-        W25QXX_Read((u8*)&ftinfo, FONTINFOADDR, sizeof(ftinfo)); //¶Á³öftinfo½á¹¹ÌåÊý¾Ý
+        W25QXX_Read((u8*)&ftinfo, FONTINFOADDR, sizeof(ftinfo)); //è¯»å‡ºftinfoç»“æž„ä½“æ•°æ®
 
         if(ftinfo.fontok == 0XAA)break;
 
@@ -64,11 +64,11 @@ u8 font_init(void)
 
 
 /**
- * @brief	´Ó×Ö¿âÖÐÕÒ³ö×ÖÄ£
+ * @brief	ä»Žå­—åº“ä¸­æ‰¾å‡ºå­—æ¨¡
  *
- * @param   code 	×Ö·ûÖ¸Õë¿ªÊ¼
- * @param   mat  	Êý¾Ý´æ·ÅµØÖ· (size/8+((size%8)?1:0))*(size) bytes´óÐ¡
- * @param   size	×ÖÌå´óÐ¡
+ * @param   code 	å­—ç¬¦æŒ‡é’ˆå¼€å§‹
+ * @param   mat  	æ•°æ®å­˜æ”¾åœ°å€ (size/8+((size%8)?1:0))*(size) byteså¤§å°
+ * @param   size	å­—ä½“å¤§å°
  *
  * @return  void
  */
@@ -77,23 +77,23 @@ void Get_HzMat(unsigned char *code, unsigned char *mat, u8 size)
     unsigned char qh, ql;
     unsigned char i;
     unsigned long foffset;
-    u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊý
+    u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //å¾—åˆ°å­—ä½“ä¸€ä¸ªå­—ç¬¦å¯¹åº”ç‚¹é˜µé›†æ‰€å çš„å­—èŠ‚æ•°
     qh = *code;
     ql = *(++code);
 
-    if(qh < 0x81 || ql < 0x40 || ql == 0xff || qh == 0xff) //·Ç ³£ÓÃºº×Ö
+    if(qh < 0x81 || ql < 0x40 || ql == 0xff || qh == 0xff) //éž å¸¸ç”¨æ±‰å­—
     {
-        for(i = 0; i < csize; i++)*mat++ = 0x00; //Ìî³äÂú¸ñ
+        for(i = 0; i < csize; i++)*mat++ = 0x00; //å¡«å……æ»¡æ ¼
 
-        return; //½áÊø·ÃÎÊ
+        return; //ç»“æŸè®¿é—®
     }
 
-    if(ql < 0x7f)ql -= 0x40; //×¢Òâ!
+    if(ql < 0x7f)ql -= 0x40; //æ³¨æ„!
 
     else ql -= 0x41;
 
     qh -= 0x81;
-    foffset = ((unsigned long)190 * qh + ql) * csize;	//µÃµ½×Ö¿âÖÐµÄ×Ö½ÚÆ«ÒÆÁ¿
+    foffset = ((unsigned long)190 * qh + ql) * csize;	//å¾—åˆ°å­—åº“ä¸­çš„å­—èŠ‚åç§»é‡
 
     switch(size)
     {
@@ -117,12 +117,12 @@ void Get_HzMat(unsigned char *code, unsigned char *mat, u8 size)
 }
 
 /**
- * @brief	ÏÔÊ¾Ò»¸öÖ¸¶¨´óÐ¡µÄºº×Ö
+ * @brief	æ˜¾ç¤ºä¸€ä¸ªæŒ‡å®šå¤§å°çš„æ±‰å­—
  *
- * @param   x 		ÏÔÊ¾ºá×ø±ê
- * @param   y		ÏÔÊ¾×Ý×ø±ê
- * @param   font	ºº×ÖGBKÂë
- * @param   size	×ÖÌå´óÐ¡
+ * @param   x 		æ˜¾ç¤ºæ¨ªåæ ‡
+ * @param   y		æ˜¾ç¤ºçºµåæ ‡
+ * @param   font	æ±‰å­—GBKç 
+ * @param   size	å­—ä½“å¤§å°
  *
  * @return 	void
  */
@@ -132,20 +132,20 @@ void Show_Font(u16 x, u16 y, u8 *font, u8 size)
     u8 sta;
     u8 temp, t, t1;
     u8 dzk[128];
-    u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size);			//µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊý
+    u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size);			//å¾—åˆ°å­—ä½“ä¸€ä¸ªå­—ç¬¦å¯¹åº”ç‚¹é˜µé›†æ‰€å çš„å­—èŠ‚æ•°
 
-    if(size != 12 && size != 16 && size != 24 && size != 32)return;	//²»Ö§³ÖµÄsize
+    if(size != 12 && size != 16 && size != 24 && size != 32)return;	//ä¸æ”¯æŒçš„size
 
-    Get_HzMat(font, dzk, size);							//µÃµ½ÏàÓ¦´óÐ¡µÄµãÕóÊý¾Ý
+    Get_HzMat(font, dzk, size);							//å¾—åˆ°ç›¸åº”å¤§å°çš„ç‚¹é˜µæ•°æ®
 
-//    // Èç¹û¶Áµ½µÄµÚÒ»¸ö×Ö½ÚÊÇ 0x00 »ò 0xFF£¬Ç¿ÖÆ»­Ò»¸öÀ¶É«·½¿éÌáÐÑÎÒ
+//    // å¦‚æžœè¯»åˆ°çš„ç¬¬ä¸€ä¸ªå­—èŠ‚æ˜¯ 0x00 æˆ– 0xFFï¼Œå¼ºåˆ¶ç”»ä¸€ä¸ªè“è‰²æ–¹å—æé†’æˆ‘
 //    if(dzk[0] == 0x00 || dzk[0] == 0xFF) 
 //    {
 //        LCD_Fill(x, y, x+size, y+size, BLUE); 
 //        return;
 //    }
 	
-    if((size == 16) || (size == 24) || (size == 32))	//16¡¢24¡¢32ºÅ×ÖÌå
+    if((size == 16) || (size == 24) || (size == 32))	//16ã€24ã€32å·å­—ä½“
     {
         sta = 8;
 
@@ -153,7 +153,7 @@ void Show_Font(u16 x, u16 y, u8 *font, u8 size)
 
         for(t = 0; t < csize; t++)
         {
-            temp = dzk[t];			//µÃµ½µãÕóÊý¾Ý
+            temp = dzk[t];			//å¾—åˆ°ç‚¹é˜µæ•°æ®
 
             for(t1 = 0; t1 < sta; t1++)
             {
@@ -167,13 +167,13 @@ void Show_Font(u16 x, u16 y, u8 *font, u8 size)
         }
     }
 
-    else if(size == 12)	//12ºÅ×ÖÌå
+    else if(size == 12)	//12å·å­—ä½“
     {
         LCD_Address_Set(x, y, x + size - 1, y + size - 1);
 
         for(t = 0; t < csize; t++)
         {
-            temp = dzk[t];			//µÃµ½µãÕóÊý¾Ý
+            temp = dzk[t];			//å¾—åˆ°ç‚¹é˜µæ•°æ®
 
             if(t % 2 == 0)sta = 8;
 
@@ -192,14 +192,14 @@ void Show_Font(u16 x, u16 y, u8 *font, u8 size)
     }
 }
 /**
- * @brief	ÔÚÖ¸¶¨Î»ÖÃ¿ªÊ¼ÏÔÊ¾Ò»¸ö×Ö·û´®
+ * @brief	åœ¨æŒ‡å®šä½ç½®å¼€å§‹æ˜¾ç¤ºä¸€ä¸ªå­—ç¬¦ä¸²
  *
- * @param   x 		ÏÔÊ¾ºá×ø±ê
- * @param   y		ÏÔÊ¾×Ý×ø±ê
- * @param   width	ÏÔÊ¾ÇøÓò¿í¶È
- * @param   height	ÏÔÊ¾ÇøÓò¸ß¶È
- * @param   str  	×Ö·û´®
- * @param   size 	×ÖÌå´óÐ¡
+ * @param   x 		æ˜¾ç¤ºæ¨ªåæ ‡
+ * @param   y		æ˜¾ç¤ºçºµåæ ‡
+ * @param   width	æ˜¾ç¤ºåŒºåŸŸå®½åº¦
+ * @param   height	æ˜¾ç¤ºåŒºåŸŸé«˜åº¦
+ * @param   str  	å­—ç¬¦ä¸²
+ * @param   size 	å­—ä½“å¤§å°
  *
  * @return 	void
  */
@@ -207,63 +207,63 @@ void Show_Str(u16 x, u16 y, u16 width, u16 height, u8*str, u8 size)
 {
     u16 x0 = x;
     u16 y0 = y;
-    u8 bHz = 0;   //×Ö·û»òÕßÖÐÎÄ
+    u8 bHz = 0;   //å­—ç¬¦æˆ–è€…ä¸­æ–‡
 
-    while(*str != 0) //Êý¾ÝÎ´½áÊø
+    while(*str != 0) //æ•°æ®æœªç»“æŸ
     {
         if(!bHz)
         {
-            if(*str > 0x80)bHz = 1; //ÖÐÎÄ
+            if(*str > 0x80)bHz = 1; //ä¸­æ–‡
 
-            else              //×Ö·û
+            else              //å­—ç¬¦
             {
-                if(x > (x0 + width - size / 2)) //»»ÐÐ
+                if(x > (x0 + width - size / 2)) //æ¢è¡Œ
                 {
                     y += size;
                     x = x0;
                 }
 
-                if(y > (y0 + height - size))break; //Ô½½ç·µ»Ø
+                if(y > (y0 + height - size))break; //è¶Šç•Œè¿”å›ž
 
-                if(*str == 13) //»»ÐÐ·ûºÅ
+                if(*str == 13) //æ¢è¡Œç¬¦å·
                 {
                     y += size;
                     x = x0;
                     str++;
                 }
 
-                else LCD_ShowChar(x, y, *str, size); //ÓÐÐ§²¿·ÖÐ´Èë
+                else LCD_ShowChar(x, y, *str, size); //æœ‰æ•ˆéƒ¨åˆ†å†™å…¥
 
                 str++;
-                x += size / 2; //×Ö·û,ÎªÈ«×ÖµÄÒ»°ë
+                x += size / 2; //å­—ç¬¦,ä¸ºå…¨å­—çš„ä¸€åŠ
             }
         }
 
-        else //ÖÐÎÄ
+        else //ä¸­æ–‡
         {
-            bHz = 0; //ÓÐºº×Ö¿â
+            bHz = 0; //æœ‰æ±‰å­—åº“
 
-            if(x > (x0 + width - size)) //»»ÐÐ
+            if(x > (x0 + width - size)) //æ¢è¡Œ
             {
                 y += size;
                 x = x0;
             }
 
-            if(y > (y0 + height - size))break; //Ô½½ç·µ»Ø
+            if(y > (y0 + height - size))break; //è¶Šç•Œè¿”å›ž
 
-            Show_Font(x, y, str, size); //ÏÔÊ¾Õâ¸öºº×Ö,¿ÕÐÄÏÔÊ¾
+            Show_Font(x, y, str, size); //æ˜¾ç¤ºè¿™ä¸ªæ±‰å­—,ç©ºå¿ƒæ˜¾ç¤º
             str += 2;
-            x += size; //ÏÂÒ»¸öºº×ÖÆ«ÒÆ
+            x += size; //ä¸‹ä¸€ä¸ªæ±‰å­—åç§»
         }
     }
 }
 
 /**
- * @brief	ÔÚÖ¸¶¨¿í¶ÈµÄÖÐ¼äÏÔÊ¾×Ö·û´®£¬Èç¹û×Ö·û³¤¶È³¬¹ýÁËlen,ÔòÓÃShow_StrÏÔÊ¾
+ * @brief	åœ¨æŒ‡å®šå®½åº¦çš„ä¸­é—´æ˜¾ç¤ºå­—ç¬¦ä¸²ï¼Œå¦‚æžœå­—ç¬¦é•¿åº¦è¶…è¿‡äº†len,åˆ™ç”¨Show_Stræ˜¾ç¤º
  *
- * @param   x 		ÏÔÊ¾ºá×ø±ê
- * @param   y		ÏÔÊ¾×Ý×ø±ê
- * @param   len		Ö¸¶¨ÒªÏÔÊ¾µÄ¿í¶È
+ * @param   x 		æ˜¾ç¤ºæ¨ªåæ ‡
+ * @param   y		æ˜¾ç¤ºçºµåæ ‡
+ * @param   len		æŒ‡å®šè¦æ˜¾ç¤ºçš„å®½åº¦
  *
  * @return 	void
  */

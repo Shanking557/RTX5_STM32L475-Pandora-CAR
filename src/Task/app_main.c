@@ -1,23 +1,23 @@
 #include "car.h"
 
-void app_main (void *argument);// ¸ùÈÎÎñ
-void ICM_20608_com (void *argument);// ÍÓÂİÒÇ´®¿Ú¼àÊÓÈÎÎñ
-void ICM_20608_view (void *argument);// ÍÓÂİÒÇÏÔÊ¾ÆÁ¼àÊÓÈÎÎñ
-void buzzer_control_task(void* param);// ·äÃùÆ÷¿ØÖÆÈÎÎñ
-void key_GetNum_task(void* param);// »ñÈ¡°´¼ü×´Ì¬ÈÎÎñ
-void irtracking_line_car_task(void* param);// Ğ¡³µÑ­¼£ÈÎÎñ
-void maixcam_Control_task(void* param);// ÉãÏñÍ·¿ØÖÆÈÎÎñ
-void master_control_task(void* param);// ×Ü¿ØÈÎÎñ
-void lcd_Show_task(void* param);// ÏÔÊ¾ÆÁÏÔÊ¾ÈÎÎñ
-void test_task(void* param);// ²âÊÔÈÎÎñ
+void app_main (void *argument);// æ ¹ä»»åŠ¡
+void ICM_20608_com (void *argument);// é™€èºä»ªä¸²å£ç›‘è§†ä»»åŠ¡
+void ICM_20608_view (void *argument);// é™€èºä»ªæ˜¾ç¤ºå±ç›‘è§†ä»»åŠ¡
+void buzzer_control_task(void* param);// èœ‚é¸£å™¨æ§åˆ¶ä»»åŠ¡
+void key_GetNum_task(void* param);// è·å–æŒ‰é”®çŠ¶æ€ä»»åŠ¡
+void irtracking_line_car_task(void* param);// å°è½¦å¾ªè¿¹ä»»åŠ¡
+void maixcam_Control_task(void* param);// æ‘„åƒå¤´æ§åˆ¶ä»»åŠ¡
+void master_control_task(void* param);// æ€»æ§ä»»åŠ¡
+void lcd_Show_task(void* param);// æ˜¾ç¤ºå±æ˜¾ç¤ºä»»åŠ¡
+void test_task(void* param);// æµ‹è¯•ä»»åŠ¡
 
-osSemaphoreId_t Key0_Semaphore;// °´¼ü°´ÏÂµÄĞÅºÅÁ¿
-osSemaphoreId_t Car_irtracking_Start_Semaphore;// Ğ¡³µ¿ªÊ¼Ñ­¼£ĞÅºÅÁ¿
-osSemaphoreId_t Car_ContinueDriving_Semaphore;// Ğ¡³µ¼ÌĞøĞĞÊ»µÄĞÅºÅÁ¿
-osSemaphoreId_t Car_Crossing_Complete_Semaphore;// Ğ¡³µÊ®×ÖÂ·¿ÚÑ­¼£Íê³ÉµÄĞÅºÅÁ¿
-osSemaphoreId_t maixcam_DataReady_Semaphore;// ÉãÏñÍ·Êı¾İ×¼±¸¾ÍĞ÷ĞÅºÅÁ¿
-osSemaphoreId_t buzzer_Semaphore;// ·äÃùÆ÷¿ØÖÆĞÅºÅÁ¿(½Úµã´¦Ïì)
-osSemaphoreId_t LCD_writer;// ÏÔÊ¾ÍÓÂİÒÇÊı¾İµÄĞÅºÅÁ¿
+osSemaphoreId_t Key0_Semaphore;// æŒ‰é”®æŒ‰ä¸‹çš„ä¿¡å·é‡
+osSemaphoreId_t Car_irtracking_Start_Semaphore;// å°è½¦å¼€å§‹å¾ªè¿¹ä¿¡å·é‡
+osSemaphoreId_t Car_ContinueDriving_Semaphore;// å°è½¦ç»§ç»­è¡Œé©¶çš„ä¿¡å·é‡
+osSemaphoreId_t Car_Crossing_Complete_Semaphore;// å°è½¦åå­—è·¯å£å¾ªè¿¹å®Œæˆçš„ä¿¡å·é‡
+osSemaphoreId_t maixcam_DataReady_Semaphore;// æ‘„åƒå¤´æ•°æ®å‡†å¤‡å°±ç»ªä¿¡å·é‡
+osSemaphoreId_t buzzer_Semaphore;// èœ‚é¸£å™¨æ§åˆ¶ä¿¡å·é‡(èŠ‚ç‚¹å¤„å“)
+osSemaphoreId_t LCD_writer;// æ˜¾ç¤ºé™€èºä»ªæ•°æ®çš„ä¿¡å·é‡
 
 
 uint32_t HAL_GetTick (void) 
@@ -39,18 +39,18 @@ uint32_t HAL_GetTick (void)
 
 void usSleep(uint32_t us)
 {
-//×¢Òâ£ºÎ¢Ãë¼¶µÄÑÓÊ±½ö½öÓÃÓÚSysTimer32Î»¼ÆÊıÆ÷´Ó0µ½Òç³öÊ±¼äÄÚµÄÑÓÊ±
-//RTX5µÄÏµÍ³tickÊÇuint64_t£¬Ê±¼ä¼ä¸ôÉèÖÃÎª1msÊ±£¬tick¼ÆÊı´Ó0µ½Òç³ö½«ºÄÊ±5.8ÒÚÄê
-//µ«ÊÇosKernelGetSysTimerCountÔÚ¼ÆËãÊ±Ç¿ÖÆ×ª»»Îª(uint32_t)£¬ËùÒÔ´æÔÚ32Î»¼ÆÊıÖµÒç³öÇé¿ö¡£
+//æ³¨æ„ï¼šå¾®ç§’çº§çš„å»¶æ—¶ä»…ä»…ç”¨äºSysTimer32ä½è®¡æ•°å™¨ä»0åˆ°æº¢å‡ºæ—¶é—´å†…çš„å»¶æ—¶
+//RTX5çš„ç³»ç»Ÿtickæ˜¯uint64_tï¼Œæ—¶é—´é—´éš”è®¾ç½®ä¸º1msæ—¶ï¼Œtickè®¡æ•°ä»0åˆ°æº¢å‡ºå°†è€—æ—¶5.8äº¿å¹´
+//ä½†æ˜¯osKernelGetSysTimerCountåœ¨è®¡ç®—æ—¶å¼ºåˆ¶è½¬æ¢ä¸º(uint32_t)ï¼Œæ‰€ä»¥å­˜åœ¨32ä½è®¡æ•°å€¼æº¢å‡ºæƒ…å†µã€‚
 	unsigned int SysTimerCount, SysTimerCount0, us_Count, temp;
 	#define MaxSysTimerCount 0xFFFFFFFF
-	us_Count = osKernelGetSysTimerFreq()/1000000 * us;//Î¢Ãë¼ÆÊıÖµ
+	us_Count = osKernelGetSysTimerFreq()/1000000 * us;//å¾®ç§’è®¡æ•°å€¼
 	SysTimerCount0 = osKernelGetSysTimerCount();
 	while(1){
-		SysTimerCount  = osKernelGetSysTimerCount();//È¡³öµ±Ç°Ê±ÖÓ¼ÆÊıÖµ
+		SysTimerCount  = osKernelGetSysTimerCount();//å–å‡ºå½“å‰æ—¶é’Ÿè®¡æ•°å€¼
 		temp = (SysTimerCount>SysTimerCount0) ? 
 				(SysTimerCount - SysTimerCount0) : 
-				(MaxSysTimerCount-SysTimerCount0 + SysTimerCount);//Òç³öÇé¿ö
+				(MaxSysTimerCount-SysTimerCount0 + SysTimerCount);//æº¢å‡ºæƒ…å†µ
 		if( temp>=us_Count) break;
 	}
 }
@@ -58,7 +58,7 @@ void usSleep(uint32_t us)
 
 void app_main (void *argument) 
 {
-	LED_Initialize();// LED³õÊ¼»¯
+	LED_Initialize();// LEDåˆå§‹åŒ–
     /* Cube has routed PB14/PB15 to TIM15 with both pulses zero. */
     motor_Stop();
     GPIO_InitTypeDef key = {0};
@@ -67,7 +67,7 @@ void app_main (void *argument)
     key.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(GPIOD, &key);
     motor_control.motor_state = MOTOR_State_Stop;
-	pid_Init(&pid_motor,0.4,0,0,25);// µ×ÅÌµç»úpid²ÎÊı³õÊ¼»¯
+	pid_Init(&pid_motor,0.4,0,0,25);// åº•ç›˜ç”µæœºpidå‚æ•°åˆå§‹åŒ–
 	
 	LCD_writer = osSemaphoreNew(1, 1, NULL);
 	Key0_Semaphore = osSemaphoreNew(1,0,NULL);
@@ -83,7 +83,7 @@ void app_main (void *argument)
 	
     // Only the line test owns the keys and motor output.
     osThreadNew(buzzer_control_task,NULL,NULL);
-    osThreadNew(test_task,NULL,NULL);// ²âÊÔÈÎÎñ
+    osThreadNew(test_task,NULL,NULL);// æµ‹è¯•ä»»åŠ¡
 	
 	while (1) 
 	{

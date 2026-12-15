@@ -12,31 +12,31 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	W25QXX QSPIÇı¶¯´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	W25QXX QSPIé©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
 /**
-	4KbytesÎªÒ»¸öSector
-	16¸öÉÈÇøÎª1¸öBlock
-	W25Q128ÈİÁ¿Îª16M×Ö½Ú,¹²ÓĞ256¸öBlock,4096¸öSector
+	4Kbytesä¸ºä¸€ä¸ªSector
+	16ä¸ªæ‰‡åŒºä¸º1ä¸ªBlock
+	W25Q128å®¹é‡ä¸º16Må­—èŠ‚,å…±æœ‰256ä¸ªBlock,4096ä¸ªSector
 */
-u16 W25QXX_TYPE = W25Q128;	//Ä¬ÈÏÊÇW25Q128
+u16 W25QXX_TYPE = W25Q128;	//é»˜è®¤æ˜¯W25Q128
 
 
 
 /**
- * @brief	³õÊ¼»¯SPI FLASHµÄIO¿Ú
+ * @brief	åˆå§‹åŒ–SPI FLASHçš„IOå£
  *
  * @param   void
  *
@@ -44,32 +44,32 @@ u16 W25QXX_TYPE = W25Q128;	//Ä¬ÈÏÊÇW25Q128
  */
 void W25QXX_Init(void)
 {
-    QSPI_Init();					//³õÊ¼»¯QSPI
-    W25QXX_TYPE = W25QXX_ReadID();	//¶ÁÈ¡FLASH ID.
+    QSPI_Init();					//åˆå§‹åŒ–QSPI
+    W25QXX_TYPE = W25QXX_ReadID();	//è¯»å–FLASH ID.
 //	printf("ID:%x\r\n",W25QXX_TYPE)
 }
 
 
 /**
- * @brief	¶ÁÈ¡W25QXXµÄ×´Ì¬¼Ä´æÆ÷£¬W25QXXÒ»¹²ÓĞ3¸ö×´Ì¬¼Ä´æÆ÷
- * 			×´Ì¬¼Ä´æÆ÷1£º
+ * @brief	è¯»å–W25QXXçš„çŠ¶æ€å¯„å­˜å™¨ï¼ŒW25QXXä¸€å…±æœ‰3ä¸ªçŠ¶æ€å¯„å­˜å™¨
+ * 			çŠ¶æ€å¯„å­˜å™¨1ï¼š
  * 			BIT7  6   5   4   3   2   1   0
  * 			SPR   RV  TB BP2 BP1 BP0 WEL BUSY
- * 			SPR:Ä¬ÈÏ0,×´Ì¬¼Ä´æÆ÷±£»¤Î»,ÅäºÏWPÊ¹ÓÃ
- * 			TB,BP2,BP1,BP0:FLASHÇøÓòĞ´±£»¤ÉèÖÃ
- * 			WEL:Ğ´Ê¹ÄÜËø¶¨
- * 			BUSY:Ã¦±ê¼ÇÎ»(1,Ã¦;0,¿ÕÏĞ)
- * 			Ä¬ÈÏ:0x00
- * 			×´Ì¬¼Ä´æÆ÷2£º
+ * 			SPR:é»˜è®¤0,çŠ¶æ€å¯„å­˜å™¨ä¿æŠ¤ä½,é…åˆWPä½¿ç”¨
+ * 			TB,BP2,BP1,BP0:FLASHåŒºåŸŸå†™ä¿æŠ¤è®¾ç½®
+ * 			WEL:å†™ä½¿èƒ½é”å®š
+ * 			BUSY:å¿™æ ‡è®°ä½(1,å¿™;0,ç©ºé—²)
+ * 			é»˜è®¤:0x00
+ * 			çŠ¶æ€å¯„å­˜å™¨2ï¼š
  * 			BIT7  6   5   4   3   2   1   0
  * 			SUS   CMP LB3 LB2 LB1 (R) QE  SRP1
- * 			×´Ì¬¼Ä´æÆ÷3£º
+ * 			çŠ¶æ€å¯„å­˜å™¨3ï¼š
  * 			BIT7      6    5    4   3   2   1   0
  * 			HOLD/RST  DRV1 DRV0 (R) (R) WPS ADP ADS
  *
- * @param   regno	×´Ì¬¼Ä´æÆ÷ºÅ£¬·¶:1~3
+ * @param   regno	çŠ¶æ€å¯„å­˜å™¨å·ï¼ŒèŒƒ:1~3
  *
- * @return  u8		×´Ì¬¼Ä´æÆ÷Öµ
+ * @return  u8		çŠ¶æ€å¯„å­˜å™¨å€¼
  */
 u8 W25QXX_ReadSR(u8 regno)
 {
@@ -78,15 +78,15 @@ u8 W25QXX_ReadSR(u8 regno)
     switch(regno)
     {
         case 1:
-            command = W25X_ReadStatusReg1;  //¶Á×´Ì¬¼Ä´æÆ÷1Ö¸Áî
+            command = W25X_ReadStatusReg1;  //è¯»çŠ¶æ€å¯„å­˜å™¨1æŒ‡ä»¤
             break;
 
         case 2:
-            command = W25X_ReadStatusReg2;  //¶Á×´Ì¬¼Ä´æÆ÷2Ö¸Áî
+            command = W25X_ReadStatusReg2;  //è¯»çŠ¶æ€å¯„å­˜å™¨2æŒ‡ä»¤
             break;
 
         case 3:
-            command = W25X_ReadStatusReg3;  //¶Á×´Ì¬¼Ä´æÆ÷3Ö¸Áî
+            command = W25X_ReadStatusReg3;  //è¯»çŠ¶æ€å¯„å­˜å™¨3æŒ‡ä»¤
             break;
 
         default:
@@ -100,7 +100,7 @@ u8 W25QXX_ReadSR(u8 regno)
 }
 
 /**
- * @brief	Ğ´W25QXX×´Ì¬¼Ä´æÆ÷
+ * @brief	å†™W25QXXçŠ¶æ€å¯„å­˜å™¨
  *
  * @param   void
  *
@@ -113,15 +113,15 @@ void W25QXX_Write_SR(u8 regno, u8 sr)
     switch(regno)
     {
         case 1:
-            command = W25X_WriteStatusReg1;  //Ğ´×´Ì¬¼Ä´æÆ÷1Ö¸Áî
+            command = W25X_WriteStatusReg1;  //å†™çŠ¶æ€å¯„å­˜å™¨1æŒ‡ä»¤
             break;
 
         case 2:
-            command = W25X_WriteStatusReg2;  //Ğ´×´Ì¬¼Ä´æÆ÷2Ö¸Áî
+            command = W25X_WriteStatusReg2;  //å†™çŠ¶æ€å¯„å­˜å™¨2æŒ‡ä»¤
             break;
 
         case 3:
-            command = W25X_WriteStatusReg3;  //Ğ´×´Ì¬¼Ä´æÆ÷3Ö¸Áî
+            command = W25X_WriteStatusReg3;  //å†™çŠ¶æ€å¯„å­˜å™¨3æŒ‡ä»¤
             break;
 
         default:
@@ -135,7 +135,7 @@ void W25QXX_Write_SR(u8 regno, u8 sr)
 
 
 /**
- * @brief	W25QXXĞ´Ê¹ÄÜ,½«S1¼Ä´æÆ÷µÄWELÖÃÎ»
+ * @brief	W25QXXå†™ä½¿èƒ½,å°†S1å¯„å­˜å™¨çš„WELç½®ä½
  *
  * @param   void
  *
@@ -147,7 +147,7 @@ void W25QXX_Write_Enable(void)
 }
 
 /**
- * @brief	W25QXXĞ´½ûÖ¹,½«WELÇåÁã
+ * @brief	W25QXXå†™ç¦æ­¢,å°†WELæ¸…é›¶
  *
  * @param   void
  *
@@ -159,17 +159,17 @@ void W25QXX_Write_Disable(void)
 }
 
 /**
- * @brief	¶ÁÈ¡W25QXXĞ¾Æ¬ID
+ * @brief	è¯»å–W25QXXèŠ¯ç‰‡ID
  *
  * @param   void
  *
- * @return  u8	·µ»ØÖµÈçÏÂ
- * 				0XEF13,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q80
- * 				0XEF14,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q16
- * 				0XEF15,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q32
- * 				0XEF16,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q64
- * 				0XEF17,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q128
- * 				0XEF18,±íÊ¾Ğ¾Æ¬ĞÍºÅÎªW25Q256
+ * @return  u8	è¿”å›å€¼å¦‚ä¸‹
+ * 				0XEF13,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q80
+ * 				0XEF14,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q16
+ * 				0XEF15,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q32
+ * 				0XEF16,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q64
+ * 				0XEF17,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q128
+ * 				0XEF18,è¡¨ç¤ºèŠ¯ç‰‡å‹å·ä¸ºW25Q256
  */
 u16 W25QXX_ReadID(void)
 {
@@ -183,11 +183,11 @@ u16 W25QXX_ReadID(void)
 
 
 /**
- * @brief	¶ÁÈ¡SPI FLASHÊı¾İ
+ * @brief	è¯»å–SPI FLASHæ•°æ®
  *
- * @param   pBuffer			Êı¾İ´æ´¢Çø
- * @param   ReadAddr		¿ªÊ¼¶ÁÈ¡µÄµØÖ·(×î´ó32bit)
- * @param   NumByteToRead	Òª¶ÁÈ¡µÄ×Ö½ÚÊı(×î´ó65535)
+ * @param   pBuffer			æ•°æ®å­˜å‚¨åŒº
+ * @param   ReadAddr		å¼€å§‹è¯»å–çš„åœ°å€(æœ€å¤§32bit)
+ * @param   NumByteToRead	è¦è¯»å–çš„å­—èŠ‚æ•°(æœ€å¤§65535)
  *
  * @return  void
  */
@@ -199,70 +199,70 @@ void W25QXX_Read(u8* pBuffer, u32 ReadAddr, u16 NumByteToRead)
 
 
 /**
- * @brief	ÔÚÖ¸¶¨µØÖ·¿ªÊ¼Ğ´Èë×î´ó256×Ö½ÚµÄÊı¾İ
+ * @brief	åœ¨æŒ‡å®šåœ°å€å¼€å§‹å†™å…¥æœ€å¤§256å­—èŠ‚çš„æ•°æ®
  *
- * @param   pBuffer			Êı¾İ´æ´¢Çø
- * @param   WriteAddr		¿ªÊ¼Ğ´ÈëµÄµØÖ·(×î´ó32bit)
- * @param   NumByteToWrite	ÒªĞ´ÈëµÄ×Ö½ÚÊı(×î´ó256),¸ÃÊı²»Ó¦¸Ã³¬¹ı¸ÃÒ³µÄÊ£Óà×Ö½ÚÊı!!!
+ * @param   pBuffer			æ•°æ®å­˜å‚¨åŒº
+ * @param   WriteAddr		å¼€å§‹å†™å…¥çš„åœ°å€(æœ€å¤§32bit)
+ * @param   NumByteToWrite	è¦å†™å…¥çš„å­—èŠ‚æ•°(æœ€å¤§256),è¯¥æ•°ä¸åº”è¯¥è¶…è¿‡è¯¥é¡µçš„å‰©ä½™å­—èŠ‚æ•°!!!
  *
  * @return  void
  */
 void W25QXX_Write_Page(u8* pBuffer, u32 WriteAddr, u16 NumByteToWrite)
 {
-    W25QXX_Write_Enable();					//Ğ´Ê¹ÄÜ
+    W25QXX_Write_Enable();					//å†™ä½¿èƒ½
     QSPI_Send_CMD(W25X_PageProgram, WriteAddr, 0, QSPI_INSTRUCTION_1_LINE, QSPI_ADDRESS_1_LINE, QSPI_ADDRESS_24_BITS, QSPI_DATA_1_LINE);
     QSPI_Transmit(pBuffer, NumByteToWrite);
-    W25QXX_Wait_Busy();					   //µÈ´ıĞ´Èë½áÊø
+    W25QXX_Wait_Busy();					   //ç­‰å¾…å†™å…¥ç»“æŸ
 }
 
 /**
- * @brief	ÎŞ¼ìÑéĞ´SPI FLASH
- * 			±ØĞëÈ·±£ËùĞ´µÄµØÖ··¶Î§ÄÚµÄÊı¾İÈ«²¿Îª0XFF,·ñÔòÔÚ·Ç0XFF´¦Ğ´ÈëµÄÊı¾İ½«Ê§°Ü!
- * 			¾ßÓĞ×Ô¶¯»»Ò³¹¦ÄÜ
- * 			ÔÚÖ¸¶¨µØÖ·¿ªÊ¼Ğ´ÈëÖ¸¶¨³¤¶ÈµÄÊı¾İ,µ«ÊÇÒªÈ·±£µØÖ·²»Ô½½ç!
+ * @brief	æ— æ£€éªŒå†™SPI FLASH
+ * 			å¿…é¡»ç¡®ä¿æ‰€å†™çš„åœ°å€èŒƒå›´å†…çš„æ•°æ®å…¨éƒ¨ä¸º0XFF,å¦åˆ™åœ¨é0XFFå¤„å†™å…¥çš„æ•°æ®å°†å¤±è´¥!
+ * 			å…·æœ‰è‡ªåŠ¨æ¢é¡µåŠŸèƒ½
+ * 			åœ¨æŒ‡å®šåœ°å€å¼€å§‹å†™å…¥æŒ‡å®šé•¿åº¦çš„æ•°æ®,ä½†æ˜¯è¦ç¡®ä¿åœ°å€ä¸è¶Šç•Œ!
  *
- * @param   pBuffer			Êı¾İ´æ´¢Çø
- * @param   WriteAddr		¿ªÊ¼Ğ´ÈëµÄµØÖ·(×î´ó32bit)
- * @param   NumByteToWrite	ÒªĞ´ÈëµÄ×Ö½ÚÊı(×î´ó65535)
+ * @param   pBuffer			æ•°æ®å­˜å‚¨åŒº
+ * @param   WriteAddr		å¼€å§‹å†™å…¥çš„åœ°å€(æœ€å¤§32bit)
+ * @param   NumByteToWrite	è¦å†™å…¥çš„å­—èŠ‚æ•°(æœ€å¤§65535)
  *
  * @return  void
  */
 void W25QXX_Write_NoCheck(u8* pBuffer, u32 WriteAddr, u16 NumByteToWrite)
 {
     u16 pageremain;
-    pageremain = 256 - WriteAddr % 256; //µ¥Ò³Ê£ÓàµÄ×Ö½ÚÊı
+    pageremain = 256 - WriteAddr % 256; //å•é¡µå‰©ä½™çš„å­—èŠ‚æ•°
 
-    if(NumByteToWrite <= pageremain)pageremain = NumByteToWrite; //²»´óÓÚ256¸ö×Ö½Ú
+    if(NumByteToWrite <= pageremain)pageremain = NumByteToWrite; //ä¸å¤§äº256ä¸ªå­—èŠ‚
 
     while(1)
     {
         W25QXX_Write_Page(pBuffer, WriteAddr, pageremain);
 
-        if(NumByteToWrite == pageremain)break; //Ğ´Èë½áÊøÁË
+        if(NumByteToWrite == pageremain)break; //å†™å…¥ç»“æŸäº†
 
         else //NumByteToWrite>pageremain
         {
             pBuffer += pageremain;
             WriteAddr += pageremain;
 
-            NumByteToWrite -= pageremain;			 //¼õÈ¥ÒÑ¾­Ğ´ÈëÁËµÄ×Ö½ÚÊı
+            NumByteToWrite -= pageremain;			 //å‡å»å·²ç»å†™å…¥äº†çš„å­—èŠ‚æ•°
 
-            if(NumByteToWrite > 256)pageremain = 256; //Ò»´Î¿ÉÒÔĞ´Èë256¸ö×Ö½Ú
+            if(NumByteToWrite > 256)pageremain = 256; //ä¸€æ¬¡å¯ä»¥å†™å…¥256ä¸ªå­—èŠ‚
 
-            else pageremain = NumByteToWrite; 	 //²»¹»256¸ö×Ö½ÚÁË
+            else pageremain = NumByteToWrite; 	 //ä¸å¤Ÿ256ä¸ªå­—èŠ‚äº†
         }
     }
 }
 
 
 /**
- * @brief	Ğ´SPI FLASH
- * 			ÔÚÖ¸¶¨µØÖ·¿ªÊ¼Ğ´ÈëÖ¸¶¨³¤¶ÈµÄÊı¾İ
- * 			¸Ãº¯Êı´ø²Á³ı²Ù×÷!
+ * @brief	å†™SPI FLASH
+ * 			åœ¨æŒ‡å®šåœ°å€å¼€å§‹å†™å…¥æŒ‡å®šé•¿åº¦çš„æ•°æ®
+ * 			è¯¥å‡½æ•°å¸¦æ“¦é™¤æ“ä½œ!
  *
- * @param   pBuffer			Êı¾İ´æ´¢Çø
- * @param   WriteAddr		¿ªÊ¼Ğ´ÈëµÄµØÖ·(×î´ó32bit)
- * @param   NumByteToWrite	ÒªĞ´ÈëµÄ×Ö½ÚÊı(×î´ó65535)
+ * @param   pBuffer			æ•°æ®å­˜å‚¨åŒº
+ * @param   WriteAddr		å¼€å§‹å†™å…¥çš„åœ°å€(æœ€å¤§32bit)
+ * @param   NumByteToWrite	è¦å†™å…¥çš„å­—èŠ‚æ•°(æœ€å¤§65535)
  *
  * @return  void
  */
@@ -275,57 +275,57 @@ void W25QXX_Write(u8* pBuffer, u32 WriteAddr, u16 NumByteToWrite)
     u16 i;
     u8 * W25QXX_BUF;
     W25QXX_BUF = W25QXX_BUFFER;
-    secpos = WriteAddr / 4096; //ÉÈÇøµØÖ·
-    secoff = WriteAddr % 4096; //ÔÚÉÈÇøÄÚµÄÆ«ÒÆ
-    secremain = 4096 - secoff; //ÉÈÇøÊ£Óà¿Õ¼ä´óĞ¡
+    secpos = WriteAddr / 4096; //æ‰‡åŒºåœ°å€
+    secoff = WriteAddr % 4096; //åœ¨æ‰‡åŒºå†…çš„åç§»
+    secremain = 4096 - secoff; //æ‰‡åŒºå‰©ä½™ç©ºé—´å¤§å°
 
-    //printf("ad:%X,nb:%X\r\n",WriteAddr,NumByteToWrite);//²âÊÔÓÃ
-    if(NumByteToWrite <= secremain)secremain = NumByteToWrite; //²»´óÓÚ4096¸ö×Ö½Ú
+    //printf("ad:%X,nb:%X\r\n",WriteAddr,NumByteToWrite);//æµ‹è¯•ç”¨
+    if(NumByteToWrite <= secremain)secremain = NumByteToWrite; //ä¸å¤§äº4096ä¸ªå­—èŠ‚
 
     while(1)
     {
-        W25QXX_Read(W25QXX_BUF, secpos * 4096, 4096); //¶Á³öÕû¸öÉÈÇøµÄÄÚÈİ
+        W25QXX_Read(W25QXX_BUF, secpos * 4096, 4096); //è¯»å‡ºæ•´ä¸ªæ‰‡åŒºçš„å†…å®¹
 
-        for(i = 0; i < secremain; i++) //Ğ£ÑéÊı¾İ
+        for(i = 0; i < secremain; i++) //æ ¡éªŒæ•°æ®
         {
-            if(W25QXX_BUF[secoff + i] != 0XFF)break; //ĞèÒª²Á³ı
+            if(W25QXX_BUF[secoff + i] != 0XFF)break; //éœ€è¦æ“¦é™¤
         }
 
-        if(i < secremain) //ĞèÒª²Á³ı
+        if(i < secremain) //éœ€è¦æ“¦é™¤
         {
-            W25QXX_Erase_Sector(secpos);//²Á³ıÕâ¸öÉÈÇø
+            W25QXX_Erase_Sector(secpos);//æ“¦é™¤è¿™ä¸ªæ‰‡åŒº
 
-            for(i = 0; i < secremain; i++)	 //¸´ÖÆ
+            for(i = 0; i < secremain; i++)	 //å¤åˆ¶
             {
                 W25QXX_BUF[i + secoff] = pBuffer[i];
             }
 
-            W25QXX_Write_NoCheck(W25QXX_BUF, secpos * 4096, 4096); //Ğ´ÈëÕû¸öÉÈÇø
+            W25QXX_Write_NoCheck(W25QXX_BUF, secpos * 4096, 4096); //å†™å…¥æ•´ä¸ªæ‰‡åŒº
 
         }
 
-        else W25QXX_Write_NoCheck(pBuffer, WriteAddr, secremain); //Ğ´ÒÑ¾­²Á³ıÁËµÄ,Ö±½ÓĞ´ÈëÉÈÇøÊ£ÓàÇø¼ä.
+        else W25QXX_Write_NoCheck(pBuffer, WriteAddr, secremain); //å†™å·²ç»æ“¦é™¤äº†çš„,ç›´æ¥å†™å…¥æ‰‡åŒºå‰©ä½™åŒºé—´.
 
-        if(NumByteToWrite == secremain)break; //Ğ´Èë½áÊøÁË
+        if(NumByteToWrite == secremain)break; //å†™å…¥ç»“æŸäº†
 
-        else//Ğ´ÈëÎ´½áÊø
+        else//å†™å…¥æœªç»“æŸ
         {
-            secpos++;//ÉÈÇøµØÖ·Ôö1
-            secoff = 0; //Æ«ÒÆÎ»ÖÃÎª0
+            secpos++;//æ‰‡åŒºåœ°å€å¢1
+            secoff = 0; //åç§»ä½ç½®ä¸º0
 
-            pBuffer += secremain; //Ö¸ÕëÆ«ÒÆ
-            WriteAddr += secremain; //Ğ´µØÖ·Æ«ÒÆ
-            NumByteToWrite -= secremain;				//×Ö½ÚÊıµİ¼õ
+            pBuffer += secremain; //æŒ‡é’ˆåç§»
+            WriteAddr += secremain; //å†™åœ°å€åç§»
+            NumByteToWrite -= secremain;				//å­—èŠ‚æ•°é€’å‡
 
-            if(NumByteToWrite > 4096)secremain = 4096;	//ÏÂÒ»¸öÉÈÇø»¹ÊÇĞ´²»Íê
+            if(NumByteToWrite > 4096)secremain = 4096;	//ä¸‹ä¸€ä¸ªæ‰‡åŒºè¿˜æ˜¯å†™ä¸å®Œ
 
-            else secremain = NumByteToWrite;			//ÏÂÒ»¸öÉÈÇø¿ÉÒÔĞ´ÍêÁË
+            else secremain = NumByteToWrite;			//ä¸‹ä¸€ä¸ªæ‰‡åŒºå¯ä»¥å†™å®Œäº†
         }
     };
 }
 
 /**
- * @brief	²Á³ıÕû¸öĞ¾Æ¬,µÈ´ıÊ±¼ä³¬³¤...
+ * @brief	æ“¦é™¤æ•´ä¸ªèŠ¯ç‰‡,ç­‰å¾…æ—¶é—´è¶…é•¿...
  *
  * @param   void
  *
@@ -336,29 +336,29 @@ void W25QXX_Erase_Chip(void)
     W25QXX_Write_Enable();					//SET WEL
     W25QXX_Wait_Busy();
     QSPI_Send_CMD(W25X_ChipErase, 0, 0, QSPI_INSTRUCTION_1_LINE, QSPI_ADDRESS_NONE, QSPI_ADDRESS_8_BITS, QSPI_DATA_NONE);
-    W25QXX_Wait_Busy();						//µÈ´ıĞ¾Æ¬²Á³ı½áÊø
+    W25QXX_Wait_Busy();						//ç­‰å¾…èŠ¯ç‰‡æ“¦é™¤ç»“æŸ
 }
 
 
 /**
- * @brief	²Á³ıÒ»¸öÉÈÇø£¬²Á³ıÒ»¸öÉÈÇøµÄ×îÉÙÊ±¼ä:150ms
+ * @brief	æ“¦é™¤ä¸€ä¸ªæ‰‡åŒºï¼Œæ“¦é™¤ä¸€ä¸ªæ‰‡åŒºçš„æœ€å°‘æ—¶é—´:150ms
  *
- * @param   Dst_Addr	ÉÈÇøµØÖ· ¸ù¾İÊµ¼ÊÈİÁ¿ÉèÖÃ
+ * @param   Dst_Addr	æ‰‡åŒºåœ°å€ æ ¹æ®å®é™…å®¹é‡è®¾ç½®
  *
  * @return  void
  */
 void W25QXX_Erase_Sector(u32 Dst_Addr)
 {
-    //printf("fe:%x\r\n",Dst_Addr);			//¼àÊÓflash²Á³ıÇé¿ö,²âÊÔÓÃ
+    //printf("fe:%x\r\n",Dst_Addr);			//ç›‘è§†flashæ“¦é™¤æƒ…å†µ,æµ‹è¯•ç”¨
     Dst_Addr *= 4096;
     W25QXX_Write_Enable();                  //SET WEL
     W25QXX_Wait_Busy();
     QSPI_Send_CMD(W25X_SectorErase, Dst_Addr, 0, QSPI_INSTRUCTION_1_LINE, QSPI_ADDRESS_1_LINE, QSPI_ADDRESS_24_BITS, QSPI_DATA_NONE);
-    W25QXX_Wait_Busy();   				    //µÈ´ı²Á³ıÍê³É
+    W25QXX_Wait_Busy();   				    //ç­‰å¾…æ“¦é™¤å®Œæˆ
 }
 
 /**
- * @brief	µÈ´ı¿ÕÏĞ
+ * @brief	ç­‰å¾…ç©ºé—²
  *
  * @param   void
  *
@@ -366,7 +366,7 @@ void W25QXX_Erase_Sector(u32 Dst_Addr)
  */
 void W25QXX_Wait_Busy(void)
 {
-    while((W25QXX_ReadSR(1) & 0x01) == 0x01); // µÈ´ıBUSYÎ»Çå¿Õ
+    while((W25QXX_ReadSR(1) & 0x01) == 0x01); // ç­‰å¾…BUSYä½æ¸…ç©º
 }
 
 

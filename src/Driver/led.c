@@ -66,7 +66,7 @@ void LED_Initialize (void)
 	GPIO_InitTypeDef GPIO_InitStruct;
 
 	/* GPIO Ports Clock Enable */
-	__HAL_RCC_GPIOE_CLK_ENABLE();	//Èý¸öLED ¶¼ÊÇPE¿Ú£¬ÐèÒªÊ¹ÄÜÆäÊ±ÖÓ
+	__HAL_RCC_GPIOE_CLK_ENABLE();	//ä¸‰ä¸ªLED éƒ½æ˜¯PEå£ï¼Œéœ€è¦ä½¿èƒ½å…¶æ—¶é’Ÿ
 
 	GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
 	GPIO_InitStruct.Pull  = GPIO_PULLUP;
@@ -78,8 +78,8 @@ void LED_Initialize (void)
 		LED_Off(n);
 	}
 	
-	//Èý¸ö°´¼ü³õÊ¼»¯
-	__HAL_RCC_GPIOD_CLK_ENABLE();	//Èý¸ö°´¼ü¶¼ÊÇPD¿Ú£¬ÐèÒªÊ¹ÄÜÆäÊ±ÖÓ
+	//ä¸‰ä¸ªæŒ‰é”®åˆå§‹åŒ–
+	__HAL_RCC_GPIOD_CLK_ENABLE();	//ä¸‰ä¸ªæŒ‰é”®éƒ½æ˜¯PDå£ï¼Œéœ€è¦ä½¿èƒ½å…¶æ—¶é’Ÿ
 	GPIO_InitStruct.Mode  = GPIO_MODE_INPUT;
 	GPIO_InitStruct.Pull  = GPIO_NOPULL;
 	for (n = 0; n < 3; n++) 

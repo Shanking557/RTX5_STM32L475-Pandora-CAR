@@ -1,25 +1,25 @@
 #include "car.h"
 
-uint8_t crossing_cnt = 0;// Â·¿ÚÊı
-PID pid_motor;// µ×ÅÌÁ½¸öµç»úµÄpid½á¹¹Ìå
-Motor_Control_Typedef motor_control;// µç»ú¿ØÖÆ½á¹¹Ìå
+uint8_t crossing_cnt = 0;// è·¯å£æ•°
+PID pid_motor;// åº•ç›˜ä¸¤ä¸ªç”µæœºçš„pidç»“æ„ä½“
+Motor_Control_Typedef motor_control;// ç”µæœºæ§åˆ¶ç»“æ„ä½“
 
-void master_control_task(void* param)// ×Ü¿ØÈÎÎñ
+void master_control_task(void* param)// æ€»æ§ä»»åŠ¡
 {
 	while(1)
 	{
-		osSemaphoreAcquire(Key0_Semaphore,osWaitForever);// µÈ´ı¿ªÊ¼µÄĞÅºÅÁ¿(°´¼ü°´ÏÂ)
+		osSemaphoreAcquire(Key0_Semaphore,osWaitForever);// ç­‰å¾…å¼€å§‹çš„ä¿¡å·é‡(æŒ‰é”®æŒ‰ä¸‹)
 		
-		// ³õÊ¼»¯±äÁ¿
-		osSemaphoreRelease(Car_irtracking_Start_Semaphore);// ·¢ËÍÑ­¼£¿ªÊ¼µÄĞÅºÅÁ¿
+		// åˆå§‹åŒ–å˜é‡
+		osSemaphoreRelease(Car_irtracking_Start_Semaphore);// å‘é€å¾ªè¿¹å¼€å§‹çš„ä¿¡å·é‡
 		crossing_cnt = 0;
-		while(crossing_cnt < 3)// ×î¶àÈı¸öÊ®×ÖÂ·¿Ú£¬³¬¹ı¾Í²»Ö´ĞĞÈÎÎñ£¬¼´Ğ¡³µÍ£ÔÚÔ­µØ
+		while(crossing_cnt < 3)// æœ€å¤šä¸‰ä¸ªåå­—è·¯å£ï¼Œè¶…è¿‡å°±ä¸æ‰§è¡Œä»»åŠ¡ï¼Œå³å°è½¦åœåœ¨åŸåœ°
 		{
-			if(irtracking_sensor_count >= 5 && irtracking_weight_sum >= -40 && irtracking_weight_sum <= 40)// ¶ÁÈ¡µ½ºÚÉ«ÊıÁ¿>=5,ÇÒÈ¨ÖØÔÚÏŞ¶¨·¶Î§ÄÚ£¬ÈÏÎªÊÇÊ®×ÖÂ·¿Ú
+			if(irtracking_sensor_count >= 5 && irtracking_weight_sum >= -40 && irtracking_weight_sum <= 40)// è¯»å–åˆ°é»‘è‰²æ•°é‡>=5,ä¸”æƒé‡åœ¨é™å®šèŒƒå›´å†…ï¼Œè®¤ä¸ºæ˜¯åå­—è·¯å£
 			{
 				crossing_cnt++;
-				motor_control.motor_state = MOTOR_State_Crossing;// ÉèÖÃÊ®×ÖÂ·¿Ú×´Ì¬
-				osSemaphoreAcquire(Car_Crossing_Complete_Semaphore,osWaitForever);// µÈ´ıÊ®×ÖÂ·¿ÚÑ­¼£Íê³É
+				motor_control.motor_state = MOTOR_State_Crossing;// è®¾ç½®åå­—è·¯å£çŠ¶æ€
+				osSemaphoreAcquire(Car_Crossing_Complete_Semaphore,osWaitForever);// ç­‰å¾…åå­—è·¯å£å¾ªè¿¹å®Œæˆ
 			}
 			else
 			{

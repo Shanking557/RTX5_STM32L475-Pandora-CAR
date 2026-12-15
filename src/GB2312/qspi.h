@@ -11,24 +11,24 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	QSPIÇı¶¯´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	QSPIé©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
-extern QSPI_HandleTypeDef QSPI_Handler;    //QSPI¾ä±ú
+extern QSPI_HandleTypeDef QSPI_Handler;    //QSPIå¥æŸ„
 
-u8 QSPI_Init(void);												//³õÊ¼»¯QSPI
-void QSPI_Send_CMD(u32 instruction, u32 address, u32 dummyCycles, u32 instructionMode, u32 addressMode, u32 addressSize, u32 dataMode);			//QSPI·¢ËÍÃüÁî
-u8 QSPI_Receive(u8* buf, u32 datalen);							//QSPI½ÓÊÕÊı¾İ
-u8 QSPI_Transmit(u8* buf, u32 datalen);							//QSPI·¢ËÍÊı¾İ
+u8 QSPI_Init(void);												//åˆå§‹åŒ–QSPI
+void QSPI_Send_CMD(u32 instruction, u32 address, u32 dummyCycles, u32 instructionMode, u32 addressMode, u32 addressSize, u32 dataMode);			//QSPIå‘é€å‘½ä»¤
+u8 QSPI_Receive(u8* buf, u32 datalen);							//QSPIæ¥æ”¶æ•°æ®
+u8 QSPI_Transmit(u8* buf, u32 datalen);							//QSPIå‘é€æ•°æ®
 #endif

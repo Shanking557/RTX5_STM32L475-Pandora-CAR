@@ -3,27 +3,27 @@
 
 #include "main.h"
 
-// pid½á¹¹Ìå
+// pidç»“æ„ä½“
 typedef struct
 {
-	// PID²ÎÊı
+	// PIDå‚æ•°
 	float kp;
 	float ki;
 	float kd;
 	
-	// Îó²îÖµ
+	// è¯¯å·®å€¼
 	int error;
 	int sum_error;
 	int last_error;
 	
-	// ×î´óÊä³ö
+	// æœ€å¤§è¾“å‡º
 	int max_out;
 	
-	// Êä³öÖµ
+	// è¾“å‡ºå€¼
 	int p_out;
 }PID;
 
-void pid_Init(PID* pid,float kp,float ki,float kd,int max_out);// pid³õÊ¼»¯
-void pid_Calc(PID* pid,int error);// pid¼ÆËã
+void pid_Init(PID* pid,float kp,float ki,float kd,int max_out);// pidåˆå§‹åŒ–
+void pid_Calc(PID* pid,int error);// pidè®¡ç®—
 
 #endif

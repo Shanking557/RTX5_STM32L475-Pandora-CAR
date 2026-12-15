@@ -8,11 +8,11 @@
 #include "Usart.h"
 
 #define MAIXCAM_BUFFER_SIZE 128
-#define FILTER_MAX_COUNT 3 //ÓĞÁ¬Ğø3´ÎÒ»Ñù²ÅËãÓĞĞ§Êı¾İ
+#define FILTER_MAX_COUNT 3 //æœ‰è¿ç»­3æ¬¡ä¸€æ ·æ‰ç®—æœ‰æ•ˆæ•°æ®
 
 extern UART_HandleTypeDef huart3;
 
-extern uint8_t maixcam_Enable_RX_flag;// ¿ªÊ¼½ÓÊÕµÄ±êÖ¾Î»£¬0:²»½ÓÊÕ 1:½ÓÊÕ
+extern uint8_t maixcam_Enable_RX_flag;// å¼€å§‹æ¥æ”¶çš„æ ‡å¿—ä½ï¼Œ0:ä¸æ¥æ”¶ 1:æ¥æ”¶
 
 
 #endif

@@ -1,4 +1,4 @@
-// ·äÃùÆ÷Çı¶¯
+// èœ‚é¸£å™¨é©±åŠ¨
 #include "buzzer.h"
 
 void buzzer_ON(void)

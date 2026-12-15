@@ -1,13 +1,13 @@
 #include "car.h"
 
-// ·äÃùÆ÷¿ØÖÆÈÎÎñ
+// èœ‚é¸£å™¨æ§åˆ¶ä»»åŠ¡
 void buzzer_control_task(void* param)
 {
 	while(1)
 	{
-		osSemaphoreAcquire(buzzer_Semaphore,osWaitForever);// µÈ´ıĞÅºÅÁ¿Ò²ÊÇÊÍ·ÅÈÎÎñ
+		osSemaphoreAcquire(buzzer_Semaphore,osWaitForever);// ç­‰å¾…ä¿¡å·é‡ä¹Ÿæ˜¯é‡Šæ”¾ä»»åŠ¡
 		buzzer_ON();
-		osDelay(1000);// Ïì1Ãë
+		osDelay(1000);// å“1ç§’
 		buzzer_OFF();
 	}
 }

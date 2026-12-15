@@ -1,59 +1,59 @@
 #include "car.h"
 
-extern uint8_t process_complete_flag;// 1:½âÎöÍê³É 0:½âÎöÎ´Íê³É
-extern uint8_t maixcam_category;// ½ÓÊÕµ½µÄÖ²ÎïµÄÖÖÀà a:½ğÖ¦ÓñÒ¶ b:¼ªÀûºì c:ÏÉÈËÇò d:±¡ºÉ²İ e:ÂÌÂÜ
-char plant_name[40];// ĞèÒªÏÔÊ¾µÄÖ²ÎïÃû×Ö
+extern uint8_t process_complete_flag;// 1:è§£æå®Œæˆ 0:è§£ææœªå®Œæˆ
+extern uint8_t maixcam_category;// æ¥æ”¶åˆ°çš„æ¤ç‰©çš„ç§ç±» a:é‡‘æç‰å¶ b:å‰åˆ©çº¢ c:ä»™äººçƒ d:è–„è·è‰ e:ç»¿è
+char plant_name[40];// éœ€è¦æ˜¾ç¤ºçš„æ¤ç‰©åå­—
 
 void lcd_Show_task(void* param)
 {
-	LCD_Init();// LCDÏÔÊ¾ÆÁ³õÊ¼»¯
-	if(!font_init())// ×Ö¿â³õÊ¼»¯(ÄÚ²¿°üº¬³õÊ¼»¯Flash)
+	LCD_Init();// LCDæ˜¾ç¤ºå±åˆå§‹åŒ–
+	if(!font_init())// å­—åº“åˆå§‹åŒ–(å†…éƒ¨åŒ…å«åˆå§‹åŒ–Flash)
     {
-        // Èç¹û·µ»Ø0£¬ËµÃ÷×Ö¿âÓĞÎÊÌâ
+        // å¦‚æœè¿”å›0ï¼Œè¯´æ˜å­—åº“æœ‰é—®é¢˜
         LCD_ShowString(30, 30, 200, 16, 16, "Font Error!");
     }
     else
     {
-        // ×Ö¿âÕı³££¬¿ÉÒÔÇåÆÁ×¼±¸ÏÔÊ¾
+        // å­—åº“æ­£å¸¸ï¼Œå¯ä»¥æ¸…å±å‡†å¤‡æ˜¾ç¤º
         LCD_Clear(WHITE); 
     }
 	
 	while(1)
 	{
-		if(process_complete_flag == 1)// ½âÎöÍê³É(´øÂË²¨)
+		if(process_complete_flag == 1)// è§£æå®Œæˆ(å¸¦æ»¤æ³¢)
 		{
-			osSemaphoreRelease(Car_ContinueDriving_Semaphore);// ¸æËßĞ¡³µ¿ÉÒÔ¼ÌĞøĞĞÊ»
+			osSemaphoreRelease(Car_ContinueDriving_Semaphore);// å‘Šè¯‰å°è½¦å¯ä»¥ç»§ç»­è¡Œé©¶
 		
-			if(maixcam_category == 'a')// ½ğÖ¦ÓñÒ¶
+			if(maixcam_category == 'a')// é‡‘æç‰å¶
 			{
-				strcpy(plant_name,"½ğÖ¦ÓñÒ¶");
+				strcpy(plant_name,"\xBD\xF0\xD6\xA6\xD3\xF1\xD2\xB6"); /* GBK: é‡‘æç‰å¶ */
 			}
-			else if(maixcam_category == 'b')// ¼ªÀûºì
+			else if(maixcam_category == 'b')// å‰åˆ©çº¢
 			{
-				strcpy(plant_name,"¼ªÀûºì");
+				strcpy(plant_name,"\xBC\xAA\xC0\xFB\xBA\xEC"); /* GBK: å‰åˆ©çº¢ */
 			}
-			else if(maixcam_category == 'c')// ÏÉÈËÇò
+			else if(maixcam_category == 'c')// ä»™äººçƒ
 			{
-				strcpy(plant_name,"ÏÉÈËÇò");
+				strcpy(plant_name,"\xCF\xC9\xC8\xCB\xC7\xF2"); /* GBK: ä»™äººçƒ */
 			}
-			else if(maixcam_category == 'd')// ±¡ºÉ²İ
+			else if(maixcam_category == 'd')// è–„è·è‰
 			{
-				strcpy(plant_name,"±¡ºÉ²İ");
+				strcpy(plant_name,"\xB1\xA1\xBA\xC9\xB2\xDD"); /* GBK: è–„è·è‰ */
 			}
-			else if(maixcam_category == 'e')// ÂÌÂÜ
+			else if(maixcam_category == 'e')// ç»¿è
 			{
-				strcpy(plant_name,"ÂÌÂÜ");
+				strcpy(plant_name,"\xC2\xCC\xC2\xDC"); /* GBK: ç»¿è */
 			}
 			
-			if(crossing_cnt == 1)// µÚÒ»¸öÂ·¿Ú
+			if(crossing_cnt == 1)// ç¬¬ä¸€ä¸ªè·¯å£
 			{
 				Show_Str(30, 20, 200, 32, (uint8_t*)plant_name, 32);
 			}
-			else if(crossing_cnt == 2)// µÚ¶ş¸öÂ·¿Ú
+			else if(crossing_cnt == 2)// ç¬¬äºŒä¸ªè·¯å£
 			{
 				Show_Str(30, 60, 200, 32, (uint8_t*)plant_name, 32);
 			}
-			else if(crossing_cnt == 3)// µÚÈı¸öÂ·¿Ú
+			else if(crossing_cnt == 3)// ç¬¬ä¸‰ä¸ªè·¯å£
 			{
 				Show_Str(30, 100, 200, 32, (uint8_t*)plant_name, 32);
 			}

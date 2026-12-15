@@ -1,41 +1,41 @@
 #include "car.h"
 
-uint8_t maixcam_Enable_RX_flag = 0;// ¿ªÊ¼½ÓÊÕÉãÏñÍ·Êı¾İµÄ±êÖ¾Î»£¬0:²»½ÓÊÕ 1:½ÓÊÕ
+uint8_t maixcam_Enable_RX_flag = 0;// å¼€å§‹æ¥æ”¶æ‘„åƒå¤´æ•°æ®çš„æ ‡å¿—ä½ï¼Œ0:ä¸æ¥æ”¶ 1:æ¥æ”¶
 
-void irtracking_line_car_task(void* param)// Ñ­¼£ÈÎÎñ
+void irtracking_line_car_task(void* param)// å¾ªè¿¹ä»»åŠ¡
 {
-	int middle_speed = 30;// ÖĞÎ»ËÙ¶È
+	int middle_speed = 30;// ä¸­ä½é€Ÿåº¦
 	
-	// Ğ´Á½²ãwhileÊÇÒòÎª·½±ãÔÚ½áÊøºó¼ÓÒ»Ğ©¶¯×÷
+	// å†™ä¸¤å±‚whileæ˜¯å› ä¸ºæ–¹ä¾¿åœ¨ç»“æŸååŠ ä¸€äº›åŠ¨ä½œ
 	while(1)
 	{
-		osSemaphoreAcquire(Car_irtracking_Start_Semaphore,osWaitForever);// µÈ´ıÑ­¼£¿ªÊ¼µÄĞÅºÅÁ¿
+		osSemaphoreAcquire(Car_irtracking_Start_Semaphore,osWaitForever);// ç­‰å¾…å¾ªè¿¹å¼€å§‹çš„ä¿¡å·é‡
 		while(1)
 		{
-			int stop_flag = 0;// ÓÃÓÚµ¯³öÒ»²ãwhile
+			int stop_flag = 0;// ç”¨äºå¼¹å‡ºä¸€å±‚while
 			switch(motor_control.motor_state)
 			{
-				case MOTOR_State_Prestart:// Ô¤Æô¶¯×´Ì¬
+				case MOTOR_State_Prestart:// é¢„å¯åŠ¨çŠ¶æ€
 					break;
-				case MOTOR_State_Crossing:// Ê®×ÖÂ·¿Ú×´Ì¬
+				case MOTOR_State_Crossing:// åå­—è·¯å£çŠ¶æ€
 					motor_Stop();
-//					osSemaphoreRelease(buzzer_Semaphore);// µ½Â·¿Ú·äÃùÆ÷Ïì
-					osDelay(1000);// Í£1ÃëÔÙÈ¥Ê¶±ğ£¬ÒªÇóÂ·¿ÚÍ£Ò»ÏÂ
-					maixcam_Enable_RX_flag = 1;// ÉãÏñÍ·¿ªÊ¼´¦ÀíÊı¾İ
-					osSemaphoreAcquire(Car_ContinueDriving_Semaphore,osWaitForever);// µÈ´ıÉãÏñÍ·´®¿Ú·¢ËÍĞÅºÅÁ¿
-					maixcam_Enable_RX_flag = 0;// Í£Ö¹½ÓÊÕÉãÏñÍ·Êı¾İ
-					// ÍùÇ°×ßÒ»¶Î
+//					osSemaphoreRelease(buzzer_Semaphore);// åˆ°è·¯å£èœ‚é¸£å™¨å“
+					osDelay(1000);// åœ1ç§’å†å»è¯†åˆ«ï¼Œè¦æ±‚è·¯å£åœä¸€ä¸‹
+					maixcam_Enable_RX_flag = 1;// æ‘„åƒå¤´å¼€å§‹å¤„ç†æ•°æ®
+					osSemaphoreAcquire(Car_ContinueDriving_Semaphore,osWaitForever);// ç­‰å¾…æ‘„åƒå¤´ä¸²å£å‘é€ä¿¡å·é‡
+					maixcam_Enable_RX_flag = 0;// åœæ­¢æ¥æ”¶æ‘„åƒå¤´æ•°æ®
+					// å¾€å‰èµ°ä¸€æ®µ
 					motor_SetSpeed(20,20);
 					osDelay(300);
-					osSemaphoreRelease(Car_Crossing_Complete_Semaphore);//Ê®×ÖÂ·¿Ú²¿·Ö´¦ÀíÍê³É£¬¸æËß×Ü¿Ø¿ÉÒÔ¼ÌĞøÖÃÊÂ¼ş±êÖ¾ÁË(·ÀÖ¹¶à´ÎÅĞ¶¨Ê®×ÖÂ·¿Ú)
+					osSemaphoreRelease(Car_Crossing_Complete_Semaphore);//åå­—è·¯å£éƒ¨åˆ†å¤„ç†å®Œæˆï¼Œå‘Šè¯‰æ€»æ§å¯ä»¥ç»§ç»­ç½®äº‹ä»¶æ ‡å¿—äº†(é˜²æ­¢å¤šæ¬¡åˆ¤å®šåå­—è·¯å£)
 
 					motor_control.motor_state = MOTOR_State_Running;
 					break;
-				case MOTOR_State_Running:// ÔËĞĞ×´Ì¬
-					pid_Calc(&pid_motor,irtracking_weight_sum);// ¼ÆËãpid£¬È¨ÖØºÍ×÷Îªµ×ÅÌµç»úµÄÎó²îÖµ
+				case MOTOR_State_Running:// è¿è¡ŒçŠ¶æ€
+					pid_Calc(&pid_motor,irtracking_weight_sum);// è®¡ç®—pidï¼Œæƒé‡å’Œä½œä¸ºåº•ç›˜ç”µæœºçš„è¯¯å·®å€¼
 					motor_SetSpeed(middle_speed - pid_motor.p_out,middle_speed + pid_motor.p_out);
 					break;
-				case MOTOR_State_Stop:// Í£Ö¹×´Ì¬
+				case MOTOR_State_Stop:// åœæ­¢çŠ¶æ€
 					motor_Stop();
 					stop_flag = 1;
 					break;

@@ -13,14 +13,14 @@ void usart1_niming_report(uint8_t fun, uint8_t* data, uint8_t len)
     uint8_t send_buf[32];
     uint8_t i;
 
-    if(len > 28)return;	//×î¶à28×Ö½ÚÊı¾İ
-    send_buf[len + 4] = 0;	//Ğ£ÑéÊıÖÃÁã
-    send_buf[0] = 0XAA;	//Ö¡Í·
-    send_buf[1] = 0XAA;	//Ö¡Í·
-    send_buf[2] = fun;	//¹¦ÄÜ×Ö
-    send_buf[3] = len;	//Êı¾İ³¤¶È
-    for(i = 0; i < len; i++)send_buf[4 + i] = data[i];				//¸´ÖÆÊı¾İ
-    for(i = 0; i < len + 4; i++)send_buf[4 + len] += send_buf[i];	//¼ÆËãĞ£ÑéºÍ
+    if(len > 28)return;	//æœ€å¤š28å­—èŠ‚æ•°æ®
+    send_buf[len + 4] = 0;	//æ ¡éªŒæ•°ç½®é›¶
+    send_buf[0] = 0XAA;	//å¸§å¤´
+    send_buf[1] = 0XAA;	//å¸§å¤´
+    send_buf[2] = fun;	//åŠŸèƒ½å­—
+    send_buf[3] = len;	//æ•°æ®é•¿åº¦
+    for(i = 0; i < len; i++)send_buf[4 + i] = data[i];				//å¤åˆ¶æ•°æ®
+    for(i = 0; i < len + 4; i++)send_buf[4 + len] += send_buf[i];	//è®¡ç®—æ ¡éªŒå’Œ
 //    USART_1_Send(send_buf, len + 5);
 }
 void icm20608_send_data(short aacx, short aacy, short aacz, short gyrox, short gyroy, short gyroz)
@@ -38,13 +38,13 @@ void icm20608_send_data(short aacx, short aacy, short aacz, short gyrox, short g
     tbuf[9] = gyroy & 0XFF;
     tbuf[10] = (gyroz >> 8) & 0XFF;
     tbuf[11] = gyroz & 0XFF;
-    tbuf[12] = 0; //ÎŞÊı¾İÈ«²¿ÓÃ0´úÌæ
+    tbuf[12] = 0; //æ— æ•°æ®å…¨éƒ¨ç”¨0ä»£æ›¿
     tbuf[13] = 0;
     tbuf[14] = 0;
     tbuf[15] = 0;
     tbuf[16] = 0;
     tbuf[17] = 0;
-    usart1_niming_report(0X02, tbuf, 18); //´«¸ĞÆ÷Ö¡,0X02
+    usart1_niming_report(0X02, tbuf, 18); //ä¼ æ„Ÿå™¨å¸§,0X02
 }
 void usart1_report_imu(short roll, short pitch, short yaw)
 {
@@ -61,29 +61,29 @@ void usart1_report_imu(short roll, short pitch, short yaw)
     tbuf[9] = 0;
     tbuf[10] = 0;
     tbuf[11] = 0;
-    usart1_niming_report(0X01, tbuf, 12); //×´Ì¬Ö¡,0X01
+    usart1_niming_report(0X01, tbuf, 12); //çŠ¶æ€å¸§,0X01
 }
 osSemaphoreId_t ICM20608_Data_Ready;
-short temp;						//ÎÂ¶ÈÖµ
-float pitch, roll, yaw; 		//Å·À­½Ç
+short temp;						//æ¸©åº¦å€¼
+float pitch, roll, yaw; 		//æ¬§æ‹‰è§’
 void ICM_20608_com(void* argument)
 {
-    short aacx, aacy, aacz;		//¼ÓËÙ¶È´«¸ĞÆ÷Ô­Ê¼Êı¾İ
-    short gyrox, gyroy, gyroz;	//ÍÓÂİÒÇÔ­Ê¼Êı¾İ
+    short aacx, aacy, aacz;		//åŠ é€Ÿåº¦ä¼ æ„Ÿå™¨åŸå§‹æ•°æ®
+    short gyrox, gyroy, gyroz;	//é™€èºä»ªåŸå§‹æ•°æ®
 	
 	ICM20608_Data_Ready = osSemaphoreNew(1, 0, NULL);
     while(mpu_mpl_init())
         osDelay(500);
     while(1)
     {
-//¶ÁÍÓÂİÒÇµÄ±¸ÓÃ·½·¨		    MPU_Get_Accelerometer(&aacx,&aacy,&aacz);	//µÃµ½¼ÓËÙ¶È´«¸ĞÆ÷Êı¾İ
-//¶ÁÍÓÂİÒÇµÄ±¸ÓÃ·½·¨		    MPU_Get_Gyroscope(&gyrox,&gyroy,&gyroz);	//µÃµ½ÍÓÂİÒÇÊı¾İ
+//è¯»é™€èºä»ªçš„å¤‡ç”¨æ–¹æ³•		    MPU_Get_Accelerometer(&aacx,&aacy,&aacz);	//å¾—åˆ°åŠ é€Ÿåº¦ä¼ æ„Ÿå™¨æ•°æ®
+//è¯»é™€èºä»ªçš„å¤‡ç”¨æ–¹æ³•		    MPU_Get_Gyroscope(&gyrox,&gyroy,&gyroz);	//å¾—åˆ°é™€èºä»ªæ•°æ®
         if(mpu_mpl_get_data(&pitch, &roll, &yaw) == 0)
         {
-            temp = MPU_Get_Temperature();	//µÃµ½ÎÂ¶ÈÖµ
+            temp = MPU_Get_Temperature();	//å¾—åˆ°æ¸©åº¦å€¼
             icm20608_send_data(accel_short[0], accel_short[1], accel_short[2], 
-									gyro[0], 	gyro[1], 		gyro[2]); 				//·¢ËÍ¼ÓËÙ¶È+ÍÓÂİÒÇÔ­Ê¼Êı¾İ
-            usart1_report_imu((int)(roll * 100), (int)(pitch * 100), (int)(yaw * 100));	//·¢ËÍ×ËÌ¬½Ç
+									gyro[0], 	gyro[1], 		gyro[2]); 				//å‘é€åŠ é€Ÿåº¦+é™€èºä»ªåŸå§‹æ•°æ®
+            usart1_report_imu((int)(roll * 100), (int)(pitch * 100), (int)(yaw * 100));	//å‘é€å§¿æ€è§’
 			osSemaphoreRelease(ICM20608_Data_Ready);
         }
         osDelay(20);
@@ -94,24 +94,24 @@ void ICM_20608_view (void *argument)
 {
 	char str[40];
 	osSemaphoreAcquire (LCD_writer, osWaitForever);
-	POINT_COLOR = BLACK;				//ÉèÖÃ×ÖÌåÎªºÚÉ«
+	POINT_COLOR = BLACK;				//è®¾ç½®å­—ä½“ä¸ºé»‘è‰²
 	LCD_ShowString(30, 100, 200, 16, 16, "temperature");
 	LCD_ShowString(30, 120, 200, 16, 16, "roll");
 	LCD_ShowString(30, 140, 200, 16, 16, "pitch");
 	LCD_ShowString(30, 160, 200, 16, 16, "yaw");
-	POINT_COLOR = BLUE;					//ÉèÖÃ×ÖÌåÎªÀ¶É«
+	POINT_COLOR = BLUE;					//è®¾ç½®å­—ä½“ä¸ºè“è‰²
 	osSemaphoreRelease(LCD_writer);
 	while (1) 
 	{
 		osSemaphoreAcquire (ICM20608_Data_Ready, osWaitForever);
 		osSemaphoreAcquire (LCD_writer, osWaitForever);
-		LCD_ShowNum(30 + 80, 100, temp/100-20, 5, 16);	//ÏÔÊ¾temperatureÊı¾İ
+		LCD_ShowNum(30 + 80, 100, temp/100-20, 5, 16);	//æ˜¾ç¤ºtemperatureæ•°æ®
 		sprintf(str,"%10.4f",roll);
-		LCD_ShowString(30 + 80, 120, 80, 16, 16, str);	//ÏÔÊ¾rollÊı¾İ
+		LCD_ShowString(30 + 80, 120, 80, 16, 16, str);	//æ˜¾ç¤ºrollæ•°æ®
 		sprintf(str,"%10.4f",pitch);
-		LCD_ShowString(30 + 80, 140, 80, 16, 16, str);	//ÏÔÊ¾pitchÊı¾İ
+		LCD_ShowString(30 + 80, 140, 80, 16, 16, str);	//æ˜¾ç¤ºpitchæ•°æ®
 		sprintf(str,"%10.4f",yaw);
-		LCD_ShowString(30 + 80, 160, 80, 16, 16, str);	//ÏÔÊ¾yawÊı¾İ
+		LCD_ShowString(30 + 80, 160, 80, 16, 16, str);	//æ˜¾ç¤ºyawæ•°æ®
 		osSemaphoreRelease(LCD_writer);
 		osDelay(10);
 	}

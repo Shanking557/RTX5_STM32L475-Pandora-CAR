@@ -7,27 +7,27 @@ extern I2C_HandleTypeDef hi2c3;
 uint8_t ICM20608_Init(void)
 {
     uint8_t res;
-//	MX_I2C3_Init();//³õÊ¼»¯IIC×ÜÏß
-    MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X80);	//¸´Î»ICM20608
+//	MX_I2C3_Init();//åˆå§‹åŒ–IICæ€»çº¿
+    MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X80);	//å¤ä½ICM20608
     osDelay(100);
-    MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X00);	//»½ĞÑICM20608
-    MPU_Set_Gyro_Fsr(3);						//ÍÓÂİÒÇ´«¸ĞÆ÷,¡À2000dps
-    MPU_Set_Accel_Fsr(0);						//¼ÓËÙ¶È´«¸ĞÆ÷,¡À2g
-    MPU_Set_Rate(50);							//ÉèÖÃ²ÉÑùÂÊ50Hz
-    MPU_Write_Byte(MPU_INT_EN_REG, 0X00);		//¹Ø±ÕËùÓĞÖĞ¶Ï
-    MPU_Write_Byte(MPU_USER_CTRL_REG, 0X00);	//I2CÖ÷Ä£Ê½¹Ø±Õ
-    MPU_Write_Byte(MPU_FIFO_EN_REG, 0X00);		//¹Ø±ÕFIFO
-    MPU_Write_Byte(MPU_INTBP_CFG_REG, 0X80);	//INTÒı½ÅµÍµçÆ½ÓĞĞ§
+    MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X00);	//å”¤é†’ICM20608
+    MPU_Set_Gyro_Fsr(3);						//é™€èºä»ªä¼ æ„Ÿå™¨,Â±2000dps
+    MPU_Set_Accel_Fsr(0);						//åŠ é€Ÿåº¦ä¼ æ„Ÿå™¨,Â±2g
+    MPU_Set_Rate(50);							//è®¾ç½®é‡‡æ ·ç‡50Hz
+    MPU_Write_Byte(MPU_INT_EN_REG, 0X00);		//å…³é—­æ‰€æœ‰ä¸­æ–­
+    MPU_Write_Byte(MPU_USER_CTRL_REG, 0X00);	//I2Cä¸»æ¨¡å¼å…³é—­
+    MPU_Write_Byte(MPU_FIFO_EN_REG, 0X00);		//å…³é—­FIFO
+    MPU_Write_Byte(MPU_INTBP_CFG_REG, 0X80);	//INTå¼•è„šä½ç”µå¹³æœ‰æ•ˆ
 
-    MPU_Write_Byte(0x1D, 1);	//INTÒı½ÅµÍµçÆ½ÓĞĞ§
+    MPU_Write_Byte(0x1D, 1);	//INTå¼•è„šä½ç”µå¹³æœ‰æ•ˆ
 
     res = MPU_Read_Byte(MPU_DEVICE_ID_REG);
 
-    if(res == 0XAE || res == 0XAF) //Æ÷¼şIDÕıÈ·
+    if(res == 0XAE || res == 0XAF) //å™¨ä»¶IDæ­£ç¡®
     {
-        MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X01);	//ÉèÖÃCLKSEL,PLL XÖáÎª²Î¿¼
-        MPU_Write_Byte(MPU_PWR_MGMT2_REG, 0X00);	//¼ÓËÙ¶ÈÓëÍÓÂİÒÇ¶¼¹¤×÷
-        MPU_Set_Rate(50);							//ÉèÖÃ²ÉÑùÂÊÎª50Hz
+        MPU_Write_Byte(MPU_PWR_MGMT1_REG, 0X01);	//è®¾ç½®CLKSEL,PLL Xè½´ä¸ºå‚è€ƒ
+        MPU_Write_Byte(MPU_PWR_MGMT2_REG, 0X00);	//åŠ é€Ÿåº¦ä¸é™€èºä»ªéƒ½å·¥ä½œ
+        MPU_Set_Rate(50);							//è®¾ç½®é‡‡æ ·ç‡ä¸º50Hz
     }
     else return 1;
     return 0;
@@ -61,33 +61,33 @@ uint8_t MPU_Read_Byte(uint8_t reg)
 }
 
 /**
- * @brief	ÉèÖÃICM20608¼ÓËÙ¶È´«¸ĞÆ÷ÂúÁ¿³Ì·¶Î§
+ * @brief	è®¾ç½®ICM20608åŠ é€Ÿåº¦ä¼ æ„Ÿå™¨æ»¡é‡ç¨‹èŒƒå›´
  *
- * @param   fsr		0,¡À250dps;1,¡À500dps;2,¡À1000dps;3,¡À2000dps
+ * @param   fsr		0,Â±250dps;1,Â±500dps;2,Â±1000dps;3,Â±2000dps
  *
- * @return  uint8_t		0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t		0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Set_Gyro_Fsr(uint8_t fsr)
 {
-    return MPU_Write_Byte(MPU_GYRO_CFG_REG, fsr << 3); //ÉèÖÃÍÓÂİÒÇÂúÁ¿³Ì·¶Î§
+    return MPU_Write_Byte(MPU_GYRO_CFG_REG, fsr << 3); //è®¾ç½®é™€èºä»ªæ»¡é‡ç¨‹èŒƒå›´
 }
 /**
- * @brief	ÉèÖÃICM20608ÍÓÂİÒÇ´«¸ĞÆ÷ÂúÁ¿³Ì·¶Î§
+ * @brief	è®¾ç½®ICM20608é™€èºä»ªä¼ æ„Ÿå™¨æ»¡é‡ç¨‹èŒƒå›´
  *
- * @param   fsr		0,¡À2g;1,¡À4g;2,¡À8g;3,¡À16g
+ * @param   fsr		0,Â±2g;1,Â±4g;2,Â±8g;3,Â±16g
  *
- * @return  uint8_t		0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t		0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Set_Accel_Fsr(uint8_t fsr)
 {
-    return MPU_Write_Byte(MPU_ACCEL_CFG_REG, fsr << 3); //ÉèÖÃ¼ÓËÙ¶È´«¸ĞÆ÷ÂúÁ¿³Ì·¶Î§
+    return MPU_Write_Byte(MPU_ACCEL_CFG_REG, fsr << 3); //è®¾ç½®åŠ é€Ÿåº¦ä¼ æ„Ÿå™¨æ»¡é‡ç¨‹èŒƒå›´
 }
 /**
- * @brief	ÉèÖÃICM20608µÄÊı×ÖµÍÍ¨ÂË²¨Æ÷
+ * @brief	è®¾ç½®ICM20608çš„æ•°å­—ä½é€šæ»¤æ³¢å™¨
  *
- * @param   lpf		Êı×ÖµÍÍ¨ÂË²¨ÆµÂÊ(Hz)
+ * @param   lpf		æ•°å­—ä½é€šæ»¤æ³¢é¢‘ç‡(Hz)
  *
- * @return  uint8_t		0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t		0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Set_LPF(uint16_t lpf)
 {
@@ -105,15 +105,15 @@ uint8_t MPU_Set_LPF(uint16_t lpf)
 
     else data = 6;
 
-    return MPU_Write_Byte(MPU_CFG_REG, data); //ÉèÖÃÊı×ÖµÍÍ¨ÂË²¨Æ÷
+    return MPU_Write_Byte(MPU_CFG_REG, data); //è®¾ç½®æ•°å­—ä½é€šæ»¤æ³¢å™¨
 }
 
 /**
- * @brief	ÉèÖÃICM20608µÄ²ÉÑùÂÊ(¼Ù¶¨Fs=1KHz)
+ * @brief	è®¾ç½®ICM20608çš„é‡‡æ ·ç‡(å‡å®šFs=1KHz)
  *
  * @param   rate	4~1000(Hz)
  *
- * @return  uint8_t		0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t		0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Set_Rate(uint16_t rate)
 {
@@ -124,15 +124,15 @@ uint8_t MPU_Set_Rate(uint16_t rate)
     if(rate < 4)rate = 4;
 
     data = 1000 / rate - 1;
-    data = MPU_Write_Byte(MPU_SAMPLE_RATE_REG, data);	//ÉèÖÃÊı×ÖµÍÍ¨ÂË²¨Æ÷
-    return MPU_Set_LPF(rate / 2);	//×Ô¶¯ÉèÖÃLPFÎª²ÉÑùÂÊµÄÒ»°ë
+    data = MPU_Write_Byte(MPU_SAMPLE_RATE_REG, data);	//è®¾ç½®æ•°å­—ä½é€šæ»¤æ³¢å™¨
+    return MPU_Set_LPF(rate / 2);	//è‡ªåŠ¨è®¾ç½®LPFä¸ºé‡‡æ ·ç‡çš„ä¸€åŠ
 }
 /**
- * @brief	µÃµ½ÎÂ¶ÈÖµ
+ * @brief	å¾—åˆ°æ¸©åº¦å€¼
  *
  * @param   rate	4~1000(Hz)
  *
- * @return  short	ÎÂ¶ÈÖµ(À©´óÁË100±¶)
+ * @return  short	æ¸©åº¦å€¼(æ‰©å¤§äº†100å€)
  */
 short MPU_Get_Temperature(void)
 {
@@ -146,11 +146,11 @@ short MPU_Get_Temperature(void)
 }
 
 /**
- * @brief	µÃµ½ÍÓÂİÒÇÖµ(Ô­Ê¼Öµ)
+ * @brief	å¾—åˆ°é™€èºä»ªå€¼(åŸå§‹å€¼)
  *
- * @param   gx,gy,gz	ÍÓÂİÒÇx,y,zÖáµÄÔ­Ê¼¶ÁÊı(´ø·ûºÅ)
+ * @param   gx,gy,gz	é™€èºä»ªx,y,zè½´çš„åŸå§‹è¯»æ•°(å¸¦ç¬¦å·)
  *
- * @return  uint8_t			0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t			0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Get_Gyroscope(short *gx, short *gy, short *gz)
 {
@@ -167,11 +167,11 @@ uint8_t MPU_Get_Gyroscope(short *gx, short *gy, short *gz)
     return res;;
 }
 /**
- * @brief	µÃµ½¼ÓËÙ¶ÈÖµ(Ô­Ê¼Öµ)
+ * @brief	å¾—åˆ°åŠ é€Ÿåº¦å€¼(åŸå§‹å€¼)
  *
- * @param   ax,ay,az	¼ÓËÙ¶ÈÖµx,y,zÖáµÄÔ­Ê¼¶ÁÊı(´ø·ûºÅ)
+ * @param   ax,ay,az	åŠ é€Ÿåº¦å€¼x,y,zè½´çš„åŸå§‹è¯»æ•°(å¸¦ç¬¦å·)
  *
- * @return  uint8_t			0,³É¹¦£¬ÆäËû,Ê§°Ü
+ * @return  uint8_t			0,æˆåŠŸï¼Œå…¶ä»–,å¤±è´¥
  */
 uint8_t MPU_Get_Accelerometer(short *ax, short *ay, short *az)
 {

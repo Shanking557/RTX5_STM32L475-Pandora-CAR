@@ -4,16 +4,16 @@
 #include "main.h"
 #include "cmsis_os2.h"
 
-#define WINDOW_SIZE 10 // ÒÆ¶¯Æ½¾ù²ÉÑù´°¿Ú´óĞ¡
-#define TRIGGER_THRESHOLD  WINDOW_SIZE/2 // ãĞÖµ´óĞ¡£¬´óÓÚãĞÖµÅĞ¶¨ÎªºÚÏß
+#define WINDOW_SIZE 10 // ç§»åŠ¨å¹³å‡é‡‡æ ·çª—å£å¤§å°
+#define TRIGGER_THRESHOLD  WINDOW_SIZE/2 // é˜ˆå€¼å¤§å°ï¼Œå¤§äºé˜ˆå€¼åˆ¤å®šä¸ºé»‘çº¿
 
-// ÁªºÏÌåËùÓĞµÄ³ÉÔ±¶¼ÆğÊ¼µØÖ·ÊÇÒ»ÑùµÄ£¬½á¹¹ÌåµÄ±äÁ¿µØÖ·ÊÇÒ»Î»Ò»Î»ÅÅÏÂÈ¥µÄ
+// è”åˆä½“æ‰€æœ‰çš„æˆå‘˜éƒ½èµ·å§‹åœ°å€æ˜¯ä¸€æ ·çš„ï¼Œç»“æ„ä½“çš„å˜é‡åœ°å€æ˜¯ä¸€ä½ä¸€ä½æ’ä¸‹å»çš„
 typedef union
 {
 	uint8_t all_bits;
 	struct
 	{
-		uint8_t x1 :1;// :1±íÊ¾Î»Óò£¬¼´Ö»Õ¼1Î»µÄµØÖ·
+		uint8_t x1 :1;// :1è¡¨ç¤ºä½åŸŸï¼Œå³åªå 1ä½çš„åœ°å€
 		uint8_t x2 :1;
 		uint8_t x3 :1;
 		uint8_t x4 :1;
@@ -24,10 +24,10 @@ typedef union
 	}bit;
 }IR_State_Typedef;
 
-extern IR_State_Typedef irtracking_state;// °ËÂ·Ñ­¼£×´Ì¬
-extern int irtracking_weight_sum;// ¼ÓÈ¨ºÍ
-extern uint8_t irtracking_sensor_count;// ¶ÁÈ¡µ½ºÚÏßµÄ´«¸ĞÆ÷µÄÊıÁ¿
+extern IR_State_Typedef irtracking_state;// å…«è·¯å¾ªè¿¹çŠ¶æ€
+extern int irtracking_weight_sum;// åŠ æƒå’Œ
+extern uint8_t irtracking_sensor_count;// è¯»å–åˆ°é»‘çº¿çš„ä¼ æ„Ÿå™¨çš„æ•°é‡
 
-void irtracking_GetData_task(void* param);// Ñ­¼£»ñÈ¡Êı¾İÈÎÎñ
+void irtracking_GetData_task(void* param);// å¾ªè¿¹è·å–æ•°æ®ä»»åŠ¡
 
 #endif

@@ -13,31 +13,31 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	������ֻ��ѧϰʹ�ã�δ���������ɣ��������������κ���;
- *	ALIENTEK Pandora STM32L475 IOT������
- *	LCD TFT��������
- *	����ԭ��@ALIENTEK
- *	������̳:www.openedv.com
- *	��������:2018/10/27
- *	�汾��V1.0
- *	��Ȩ���У�����ؾ���
- *	Copyright(C) �������������ӿƼ����޹�˾ 2014-2024
+ *	本程序只供学习使用，未经作者许可，不得用于其它任何用途
+ *	ALIENTEK Pandora STM32L475 IOT开发板
+ *	LCD TFT驱动代码
+ *	正点原子@ALIENTEK
+ *	技术论坛:www.openedv.com
+ *	创建日期:2018/10/27
+ *	版本：V1.0
+ *	版权所有，盗版必究。
+ *	Copyright(C) 广州市星翼电子科技有限公司 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	��ʼ�汾
+ *	初始版本
  *	******************************************************************************/
 
-//LCD�����С���ã��޸Ĵ�ֵʱ��ע�⣡�������޸�������ֵʱ���ܻ�Ӱ�����º���	LCD_Clear/LCD_Fill/LCD_DrawLine
+//LCD缓存大小设置，修改此值时请注意！！！！修改这两个值时可能会影响以下函数	LCD_Clear/LCD_Fill/LCD_DrawLine
 #define LCD_TOTAL_BUF_SIZE	(240*240*2)
 #define LCD_Buf_Size 1152
 static u8 lcd_buf[LCD_Buf_Size];
 
-u16	POINT_COLOR = BLACK;	//������ɫ	Ĭ��Ϊ��ɫ
-u16	BACK_COLOR 	= WHITE;	//������ɫ	Ĭ��Ϊ��ɫ
+u16	POINT_COLOR = BLACK;	//画笔颜色	默认为黑色
+u16	BACK_COLOR 	= WHITE;	//背景颜色	默认为白色
 
 
 /**
- * @brief	LCD���ƽӿڳ�ʼ��
+ * @brief	LCD控制接口初始化
  *
  * @param   void
  *
@@ -74,15 +74,15 @@ static void LCD_Gpio_Init(void)
     HAL_Delay(120);
     LCD_RST(1);
 
-    SPI3_Init();	//��ʼ��SPI3�ӿ�
+    SPI3_Init();	//初始化SPI3接口
 }
 
 
 /**
- * @brief	LCD�ײ�SPI�������ݺ���
+ * @brief	LCD底层SPI发送数据函数
  *
- * @param   data	���ݵ���ʼ��ַ
- * @param   size	�������ݴ�С
+ * @param   data	数据的起始地址
+ * @param   size	发送数据大小
  *
  * @return  void
  */
@@ -95,19 +95,19 @@ static void LCD_SPI_Send(u8 *data, u32 size)
     
     for(i = 0; i<=delta; i++)
     {
-        if( i==delta )  /* �������һ֡���� */
+        if( i==delta )  /* 发送最后一帧数据 */
             SPI3_WriteByte(&data[i*0xFFFF], size%0xFFFF);
         
-        else    /* ��������һ�η���0xFFFF�ֽ����� */
+        else    /* 超长数据一次发送0xFFFF字节数据 */
             SPI3_WriteByte(&data[i*0xFFFF], 0xFFFF);
     }
 }
 
 
 /**
- * @brief	д���LCD
+ * @brief	写命令到LCD
  *
- * @param   cmd		��Ҫ���͵�����
+ * @param   cmd		需要发送的命令
  *
  * @return  void
  */
@@ -119,9 +119,9 @@ static void LCD_Write_Cmd(u8 cmd)
 }
 
 /**
- * @brief	д���ݵ�LCD
+ * @brief	写数据到LCD
  *
- * @param   cmd		��Ҫ���͵�����
+ * @param   cmd		需要发送的数据
  *
  * @return  void
  */
@@ -133,9 +133,9 @@ static void LCD_Write_Data(u8 data)
 }
 
 /**
- * @brief	д����ֵ����ݵ�LCD
+ * @brief	写半个字的数据到LCD
  *
- * @param   cmd		��Ҫ���͵�����
+ * @param   cmd		需要发送的数据
  *
  * @return  void
  */
@@ -152,10 +152,10 @@ void LCD_Write_HalfWord(const u16 da)
 
 
 /**
- * ��������д��LCD��������
+ * 设置数据写入LCD缓存区域
  *
- * @param   x1,y1	�������
- * @param   x2,y2	�յ�����
+ * @param   x1,y1	起点坐标
+ * @param   x2,y2	终点坐标
  *
  * @return  void
  */
@@ -177,7 +177,7 @@ void LCD_Address_Set(u16 x1, u16 y1, u16 x2, u16 y2)
 }
 
 /**
- * ��LCD��ʾ
+ * 打开LCD显示
  *
  * @param   void
  *
@@ -188,7 +188,7 @@ void LCD_DisplayOn(void)
     LCD_PWR(1);
 }
 /**
- * �ر�LCD��ʾ
+ * 关闭LCD显示
  *
  * @param   void
  *
@@ -200,9 +200,9 @@ void LCD_DisplayOff(void)
 }
 
 /**
- * ��һ����ɫ���LCD��
+ * 以一种颜色清空LCD屏
  *
- * @param   color	������ɫ
+ * @param   color	清屏颜色
  *
  * @return  void
  */
@@ -231,11 +231,11 @@ void LCD_Clear(u16 color)
 }
 
 /**
- * ��һ����ɫ�����������
+ * 用一个颜色填充整个区域
  *
- * @param   x_start,y_start     �������
- * @param   x_end,y_end			�յ�����
- * @param   color       		�����ɫ
+ * @param   x_start,y_start     起点坐标
+ * @param   x_end,y_end			终点坐标
+ * @param   color       		填充颜色
  *
  * @return  void
  */
@@ -282,11 +282,11 @@ void LCD_Fill(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16 color)
 }
 
 /**
- * ����ɫ�������������
+ * 用颜色缓冲区填充区域
  *
- * @param   x_start,y_start     �������
- * @param   x_end,y_end			�յ�����
- * @param   clr_buf       		��ɫ������
+ * @param   x_start,y_start     起点坐标
+ * @param   x_end,y_end			终点坐标
+ * @param   clr_buf       		颜色缓冲区
  *
  * @return  void
  */
@@ -333,9 +333,9 @@ void LCD_Fill_Buf(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16* clr_buf)
 }
 
 /**
- * ���㺯��
+ * 画点函数
  *
- * @param   x,y		��������
+ * @param   x,y		画点坐标
  *
  * @return  void
  */
@@ -346,9 +346,9 @@ void LCD_Draw_Point(u16 x, u16 y)
 }
 
 /**
- * �������ɫ����
+ * 画点带颜色函数
  *
- * @param   x,y		��������
+ * @param   x,y		画点坐标
  *
  * @return  void
  */
@@ -359,10 +359,10 @@ void LCD_Draw_ColorPoint(u16 x, u16 y,u16 color)
 }
 
 /**
- * @brief	���ߺ���(ֱ�ߡ�б��)
+ * @brief	画线函数(直线、斜线)
  *
- * @param   x1,y1	�������
- * @param   x2,y2	�յ�����
+ * @param   x1,y1	起点坐标
+ * @param   x2,y2	终点坐标
  *
  * @return  void
  */
@@ -375,7 +375,7 @@ void LCD_DrawLine(u16 x1, u16 y1, u16 x2, u16 y2)
 
     if(y1 == y2)
     {
-        /*���ٻ�ˮƽ��*/
+        /*快速画水平线*/
         LCD_Address_Set(x1, y1, x2, y2);
 
         for(i = 0; i < x2 - x1; i++)
@@ -439,10 +439,10 @@ void LCD_DrawLine(u16 x1, u16 y1, u16 x2, u16 y2)
 }
 
 /**
- * @brief	��һ������
+ * @brief	画一个矩形
  *
- * @param   x1,y1	�������
- * @param   x2,y2	�յ�����
+ * @param   x1,y1	起点坐标
+ * @param   x2,y2	终点坐标
  *
  * @return  void
  */
@@ -455,10 +455,10 @@ void LCD_DrawRectangle(u16 x1, u16 y1, u16 x2, u16 y2)
 }
 
 /**
- * @brief	��һ��Բ
+ * @brief	画一个圆
  *
- * @param   x0,y0	Բ������
- * @param   r       Բ�뾶
+ * @param   x0,y0	圆心坐标
+ * @param   r       圆半径
  *
  * @return  void
  */
@@ -495,36 +495,36 @@ void LCD_Draw_Circle(u16 x0, u16 y0, u8 r)
 }
 
 /**
- * @brief	��ʾһ��ASCII���ַ�
+ * @brief	显示一个ASCII码字符
  *
- * @param   x,y		��ʾ��ʼ����
- * @param   chr		��Ҫ��ʾ���ַ�
- * @param   size	�����С(֧��16/24/32������)
+ * @param   x,y		显示起始坐标
+ * @param   chr		需要显示的字符
+ * @param   size	字体大小(支持16/24/32号字体)
  *
  * @return  void
  */
 void LCD_ShowChar(u16 x, u16 y, char chr, u8 size)
 {
     u8 temp, t1, t;
-    u8 csize;		//�õ�����һ���ַ���Ӧ������ռ���ֽ���
+    u8 csize;		//得到字体一个字符对应点阵集所占的字节数
     u16 colortemp;
     u8 sta;
 
-    chr = chr - ' '; //�õ�ƫ�ƺ��ֵ��ASCII�ֿ��Ǵӿո�ʼȡģ������-' '���Ƕ�Ӧ�ַ����ֿ⣩
+    chr = chr - ' '; //得到偏移后的值（ASCII字库是从空格开始取模，所以-' '就是对应字符的字库）
 
     if((x > (LCD_Width - size / 2)) || (y > (LCD_Height - size)))	return;
 
     LCD_Address_Set(x, y, x + size / 2 - 1, y + size - 1);//(x,y,x+8-1,y+16-1)
 
-    if((size == 16) || (size == 32) )	//16��32������
+    if((size == 16) || (size == 32) )	//16和32号字体
     {
         csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size / 2);
 
         for(t = 0; t < csize; t++)
         {
-            if(size == 16)temp = asc2_1608[chr][t];	//����1608����
-            else if(size == 32)temp = asc2_3216[chr][t];	//����3216����
-            else return;			//û�е��ֿ�
+            if(size == 16)temp = asc2_1608[chr][t];	//调用1608字体
+            else if(size == 32)temp = asc2_3216[chr][t];	//调用3216字体
+            else return;			//没有的字库
 
             for(t1 = 0; t1 < 8; t1++)
             {
@@ -537,7 +537,7 @@ void LCD_ShowChar(u16 x, u16 y, char chr, u8 size)
         }
     }
 
-	else if  (size == 12)	//12������
+	else if  (size == 12)	//12号字体
 	{
         csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size / 2);
 
@@ -556,7 +556,7 @@ void LCD_ShowChar(u16 x, u16 y, char chr, u8 size)
         }
     }
 	
-    else if(size == 24)		//24������
+    else if(size == 24)		//24号字体
     {
         csize = (size * 16) / 8;
 
@@ -580,11 +580,11 @@ void LCD_ShowChar(u16 x, u16 y, char chr, u8 size)
 }
 
 /**
- * @brief	m^n����
+ * @brief	m^n函数
  *
- * @param   m,n		�������
+ * @param   m,n		输入参数
  *
- * @return  m^n�η�
+ * @return  m^n次方
  */
 static u32 LCD_Pow(u8 m, u8 n)
 {
@@ -596,12 +596,12 @@ static u32 LCD_Pow(u8 m, u8 n)
 }
 
 /**
- * @brief	��ʾ����,��λΪ0����ʾ
+ * @brief	显示数字,高位为0不显示
  *
- * @param   x,y		�������
- * @param   num		��Ҫ��ʾ������,���ַ�Χ(0~4294967295)
- * @param   len		��Ҫ��ʾ��λ��
- * @param   size	�����С
+ * @param   x,y		起点坐标
+ * @param   num		需要显示的数字,数字范围(0~4294967295)
+ * @param   len		需要显示的位数
+ * @param   size	字体大小
  *
  * @return  void
  */
@@ -632,13 +632,13 @@ void LCD_ShowNum(u16 x, u16 y, u32 num, u8 len, u8 size)
 
 
 /**
- * @brief	��ʾ����,��λΪ0,���Կ�����ʾΪ0���ǲ���ʾ
+ * @brief	显示数字,高位为0,可以控制显示为0还是不显示
  *
- * @param   x,y		�������
- * @param   num		��Ҫ��ʾ������,���ַ�Χ(0~999999999)
- * @param   len		��Ҫ��ʾ��λ��
- * @param   size	�����С
- * @param   mode	1:��λ��ʾ0		0:��λ����ʾ
+ * @param   x,y		起点坐标
+ * @param   num		需要显示的数字,数字范围(0~999999999)
+ * @param   len		需要显示的位数
+ * @param   size	字体大小
+ * @param   mode	1:高位显示0		0:高位不显示
  *
  * @return  void
  */
@@ -671,13 +671,13 @@ void LCD_ShowxNum(u16 x, u16 y, u32 num, u8 len, u8 size, u8 mode)
 
 
 /**
- * @brief	��ʾ�ַ���
+ * @brief	显示字符串
  *
- * @param   x,y		�������
- * @param   width	�ַ���ʾ�������
- * @param   height	�ַ���ʾ����߶�
- * @param   size	�����С
- * @param   p		�ַ�����ʼ��ַ
+ * @param   x,y		起点坐标
+ * @param   width	字符显示区域宽度
+ * @param   height	字符显示区域高度
+ * @param   size	字体大小
+ * @param   p		字符串起始地址
  *
  * @return  void
  */
@@ -687,7 +687,7 @@ void LCD_ShowString(u16 x, u16 y, u16 width, u16 height, u8 size, char *p)
     width += x;
     height += y;
 
-    while((*p <= '~') && (*p >= ' ')) //�ж��ǲ��ǷǷ��ַ�!
+    while((*p <= '~') && (*p >= ' ')) //判断是不是非法字符!
     {
         if(x >= width)
         {
@@ -695,7 +695,7 @@ void LCD_ShowString(u16 x, u16 y, u16 width, u16 height, u8 size, char *p)
             y += size;
         }
 
-        if(y >= height)break; //�˳�
+        if(y >= height)break; //退出
 
         LCD_ShowChar(x, y, *p, size);
         x += size / 2;
@@ -705,14 +705,14 @@ void LCD_ShowString(u16 x, u16 y, u16 width, u16 height, u8 size, char *p)
 
 
 /**
- * @brief	��ʾͼƬ
+ * @brief	显示图片
  *
- * @remark	Image2Lcdȡģ��ʽ��	C��������/ˮƽɨ��/16λ���ɫ(RGB565)/��λ��ǰ		�����Ĳ�Ҫѡ
+ * @remark	Image2Lcd取模方式：	C语言数据/水平扫描/16位真彩色(RGB565)/高位在前		其他的不要选
  *
- * @param   x,y		�������
- * @param   width	ͼƬ����
- * @param   height	ͼƬ�߶�
- * @param   p		ͼƬ����������ʼ��ַ
+ * @param   x,y		起点坐标
+ * @param   width	图片宽度
+ * @param   height	图片高度
+ * @param   p		图片缓存数据起始地址
  *
  * @return  void
  */
@@ -731,9 +731,9 @@ void LCD_Show_Image(u16 x, u16 y, u16 width, u16 height, const u8 *p)
 }
 
 /**
- * @brief	LCD��ʼ��
+ * @brief	LCD初始化
  *
- * @param   x,y		��ʾ����
+ * @param   x,y		显示坐标
  *
  * @return  void
  */
@@ -743,7 +743,7 @@ void Display_ALIENTEK_LOGO(u16 x, u16 y)
 }
 
 /**
- * @brief	LCD��ʼ��
+ * @brief	LCD初始化
  *
  * @param   void
  *
@@ -751,7 +751,7 @@ void Display_ALIENTEK_LOGO(u16 x, u16 y)
  */
 void LCD_Init(void)
 {
-    LCD_Gpio_Init();	//Ӳ���ӿڳ�ʼ��
+    LCD_Gpio_Init();	//硬件接口初始化
 
     osDelay(120);
     /* Sleep Out */
@@ -851,7 +851,7 @@ void LCD_Init(void)
 
     LCD_Clear(WHITE);
 
-    /*����ʾ*/
+    /*打开显示*/
     LCD_PWR(1);
 }
 

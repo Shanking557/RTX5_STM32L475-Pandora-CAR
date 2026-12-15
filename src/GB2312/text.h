@@ -3,34 +3,34 @@
 //#include "fontupd.h"
 #include "main.h"
 
-// ÕıµãÔ­×Ó×Ö¿âÔÚ W25Q128 ÖĞµÄ¹Ì¶¨ÆğÊ¼µØÖ·
+// æ­£ç‚¹åŸå­å­—åº“åœ¨ W25Q128 ä¸­çš„å›ºå®šèµ·å§‹åœ°å€
 #define FONTINFOADDR 	1024*1024*2  
 
 #define u8 uint8_t
 #define u16 uint16_t
 #define u32 uint32_t
 
-//²¹È«×Ö¿âĞÅÏ¢½á¹¹Ìå(ÊÊÅäAC6)
+//è¡¥å…¨å­—åº“ä¿¡æ¯ç»“æ„ä½“(é€‚é…AC6)
 typedef struct 
 {
-	u8 fontok;				//×Ö¿â´æÔÚ±êÖ¾£¬0XAA
-	u32 ugbkaddr;			//unigbkµÄµØÖ·
-	u32 ugbksize;			//unigbkµÄ´óĞ¡
-	u32 f12addr;			//gbk12µØÖ·
-	u32 f12size;			//gbk12µÄ´óĞ¡
-	u32 f16addr;			//gbk16µØÖ·
-	u32 f16size;			//gbk16µÄ´óĞ¡
-	u32 f24addr;			//gbk24µØÖ·
-	u32 f24size;			//gbk24µÄ´óĞ¡
-	u32 f32addr;			//gbk32µØÖ·
-	u32 f32size;			//gbk32µÄ´óĞ¡
+	u8 fontok;				//å­—åº“å­˜åœ¨æ ‡å¿—ï¼Œ0XAA
+	u32 ugbkaddr;			//unigbkçš„åœ°å€
+	u32 ugbksize;			//unigbkçš„å¤§å°
+	u32 f12addr;			//gbk12åœ°å€
+	u32 f12size;			//gbk12çš„å¤§å°
+	u32 f16addr;			//gbk16åœ°å€
+	u32 f16size;			//gbk16çš„å¤§å°
+	u32 f24addr;			//gbk24åœ°å€
+	u32 f24size;			//gbk24çš„å¤§å°
+	u32 f32addr;			//gbk32åœ°å€
+	u32 f32size;			//gbk32çš„å¤§å°
 } __attribute__((packed)) _font_info;
 
 extern _font_info ftinfo;
 
 u8 font_init(void);
-void Get_HzMat(unsigned char *code,unsigned char *mat,u8 size);		//µÃµ½ºº×ÖµÄµãÕóÂë
-void Show_Font(u16 x,u16 y,u8 *font,u8 size);						//ÔÚÖ¸¶¨Î»ÖÃÏÔÊ¾Ò»¸öºº×Ö
-void Show_Str(u16 x,u16 y,u16 width,u16 height,u8*str,u8 size);		//ÔÚÖ¸¶¨Î»ÖÃÏÔÊ¾Ò»¸ö×Ö·û´® 
-void Show_Str_Mid(u16 x,u16 y,u8*str,u8 size,u8 len);				//ÔÚÖ¸¶¨¿í¶ÈµÄÖĞ¼äÏÔÊ¾×Ö·û´®£¬
+void Get_HzMat(unsigned char *code,unsigned char *mat,u8 size);		//å¾—åˆ°æ±‰å­—çš„ç‚¹é˜µç 
+void Show_Font(u16 x,u16 y,u8 *font,u8 size);						//åœ¨æŒ‡å®šä½ç½®æ˜¾ç¤ºä¸€ä¸ªæ±‰å­—
+void Show_Str(u16 x,u16 y,u16 width,u16 height,u8*str,u8 size);		//åœ¨æŒ‡å®šä½ç½®æ˜¾ç¤ºä¸€ä¸ªå­—ç¬¦ä¸²
+void Show_Str_Mid(u16 x,u16 y,u8*str,u8 size,u8 len);				//åœ¨æŒ‡å®šå®½åº¦çš„ä¸­é—´æ˜¾ç¤ºå­—ç¬¦ä¸²ï¼Œ
 #endif

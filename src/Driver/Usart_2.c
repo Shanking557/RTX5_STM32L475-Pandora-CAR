@@ -6,21 +6,21 @@
 #include "Usart.h"
 extern UART_HandleTypeDef huart2;
 /*
-ËµÃ÷£º
-	ÔÚRTE_Device.hÀïÃæÉèÖÃUsartµÄÒı½ÅºÍDMA
+è¯´æ˜ï¼š
+	åœ¨RTE_Device.hé‡Œé¢è®¾ç½®Usartçš„å¼•è„šå’ŒDMA
 
-Èç¹ûÊÇNXP¹«Ë¾µÄLPCÏµÁĞ£º
-1£¬Æä´®¿Ú³ÌĞòDMA²¿·Ö»¹Î´ÑĞ¾¿ºÃ£¬¹Ø±ÕDMA£¬·ñÔò½ÓÊÕ»áÒì³£¡£
-2£¬ÔÚIDEµÄC±àÒë»·¾³ÖĞDefineÉèÖÃÀ¸Ìí¼ÓÕâĞ©³£Á¿
+å¦‚æœæ˜¯NXPå…¬å¸çš„LPCç³»åˆ—ï¼š
+1ï¼Œå…¶ä¸²å£ç¨‹åºDMAéƒ¨åˆ†è¿˜æœªç ”ç©¶å¥½ï¼Œå…³é—­DMAï¼Œå¦åˆ™æ¥æ”¶ä¼šå¼‚å¸¸ã€‚
+2ï¼Œåœ¨IDEçš„Cç¼–è¯‘ç¯å¢ƒä¸­Defineè®¾ç½®æ æ·»åŠ è¿™äº›å¸¸é‡
 	USART0_TRIG_LVL=USART_TRIG_LVL_14,USART1_TRIG_LVL=USART_TRIG_LVL_14,USART2_TRIG_LVL=USART_TRIG_LVL_14,USART3_TRIG_LVL=USART_TRIG_LVL_14
-»òÕßÔÚRTE_Device.hÀïÃæÔö¼ÓÏÂÃæ¼¸ĞĞ¶¨Òå
+æˆ–è€…åœ¨RTE_Device.hé‡Œé¢å¢åŠ ä¸‹é¢å‡ è¡Œå®šä¹‰
 	#define USART0_TRIG_LVL           USART_TRIG_LVL_14
 	#define USART1_TRIG_LVL           USART_TRIG_LVL_14
 	#define USART2_TRIG_LVL           USART_TRIG_LVL_14
 	#define USART3_TRIG_LVL           USART_TRIG_LVL_14
 */
 
-//ÓÃÓÚ°åÔØUSART_1½Ó¿Ú
+//ç”¨äºæ¿è½½USART_1æ¥å£
 #define USART_Initialization		USART_2_Initialization
 #define USART_Thread				USART_2_Thread
 #define USART_Send					USART_2_Send
@@ -66,7 +66,7 @@ void USART_callback(uint32_t event)
 			ARM_USART_EVENT_RX_FRAMING_ERROR 	|
 			ARM_USART_EVENT_RX_PARITY_ERROR  	;
 	if (event & mask) {
-// ·¢ÏÖ¹ÊÕÏ£¬¸´Î»´®¿ÚÊÕ·¢ĞÅºÅ
+// å‘ç°æ•…éšœï¼Œå¤ä½ä¸²å£æ”¶å‘ä¿¡å·
 		USART_drv->Control(ARM_USART_ABORT_RECEIVE, 0);
 		osSemaphoreRelease(sem_USART_Send);
 		osSemaphoreRelease(sem_USART_Receive);
@@ -75,12 +75,12 @@ void USART_callback(uint32_t event)
 		return ;
 	}
 	if (event & (ARM_USART_EVENT_TX_COMPLETE|ARM_USART_EVENT_SEND_COMPLETE)) {
-// ·¢ËÍ½áÊø
+// å‘é€ç»“æŸ
 		osSemaphoreRelease(sem_USART_Send);
 		return ;
 	}
 	if (event & ARM_USART_EVENT_RX_TIMEOUT) {
-// ÊÕµ½Ò»¸öĞÂµÄÃüÁî
+// æ”¶åˆ°ä¸€ä¸ªæ–°çš„å‘½ä»¤
 		osSemaphoreRelease(sem_USART_Receive);
 		return ;
 	}
@@ -98,9 +98,9 @@ void USART_Send (uint8_t *out, uint32_t cnt)
 int USART_Receive (uint8_t *in, int timeout) 
 {
 	int len;
-//²ÉÓÃIDLE Line×ÜÏß¿ÕÏĞ¼ì²â¹¦ÄÜ£¬ÊµÏÖÒ»¸öÊı¾İÖ¡µÄ½ÓÊÕ
+//é‡‡ç”¨IDLE Lineæ€»çº¿ç©ºé—²æ£€æµ‹åŠŸèƒ½ï¼Œå®ç°ä¸€ä¸ªæ•°æ®å¸§çš„æ¥æ”¶
 	bReceiving_USART = 1;
-//	LPC_USART0->FCR = 0x07 | 3<<6;//Ê¹ÄÜFIFO; 14¸ö×Ö½ÚFIFO //CÓïÑÔ»·¾³³£Á¿ÉèÖÃºó£¬ÕâĞĞ²»ĞèÒªÁË	
+//	LPC_USART0->FCR = 0x07 | 3<<6;//ä½¿èƒ½FIFO; 14ä¸ªå­—èŠ‚FIFO //Cè¯­è¨€ç¯å¢ƒå¸¸é‡è®¾ç½®åï¼Œè¿™è¡Œä¸éœ€è¦äº†
 	USART_drv->Receive (in, RXBUFFERSIZE);
 	
 	osSemaphoreAcquire (sem_USART_Receive, timeout);
@@ -133,7 +133,7 @@ void  USART_Initialization (void)
     USART_drv->Control (ARM_USART_CONTROL_TX, 1);
     USART_drv->Control (ARM_USART_CONTROL_RX, 1);
 	
-	__HAL_UART_ENABLE_IT(&huart2,UART_IT_IDLE);//¿ªÆôIDLEÖĞ¶Ï£¬ÖĞ¶Ï²Ù×÷ÔÚstm32l4xx_it.cµÄ´®¿ÚÖĞ¶ÏÖĞ
+	__HAL_UART_ENABLE_IT(&huart2,UART_IT_IDLE);//å¼€å¯IDLEä¸­æ–­ï¼Œä¸­æ–­æ“ä½œåœ¨stm32l4xx_it.cçš„ä¸²å£ä¸­æ–­ä¸­
 }
 
 //void USART_SendChar (uint8_t ch) 
@@ -148,7 +148,7 @@ void USART_Thread (void *argument)
 	
 	USART_Initialization();
 	
-	USART_Send(str,strlen((char*)str));//×Ö·û´®½áÊø·û0²»ÓÃ·¢ËÍ
+	USART_Send(str,strlen((char*)str));//å­—ç¬¦ä¸²ç»“æŸç¬¦0ä¸ç”¨å‘é€
 	while(1)
 	{
 		rxCount = USART_Receive(USART_RxBuffer, osWaitForever);

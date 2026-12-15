@@ -1,34 +1,34 @@
 #ifndef __CAR_H__
 #define __CAR_H__
 
-// Ğ¡³µÕû³µ×ÊÔ´Í·ÎÄ¼ş
-// Õû³µ×ÊÔ´(±äÁ¿)·ÅÔÚcar.hÖĞ£¬ÆäÓàµÄ¸÷¸öÄ£¿éÓÃµÄ×ÊÔ´·ÅÖÃÔÚ¸÷¸öÄ£¿éµÄ.hÖĞ
+// å°è½¦æ•´è½¦èµ„æºå¤´æ–‡ä»¶
+// æ•´è½¦èµ„æº(å˜é‡)æ”¾åœ¨car.hä¸­ï¼Œå…¶ä½™çš„å„ä¸ªæ¨¡å—ç”¨çš„èµ„æºæ”¾ç½®åœ¨å„ä¸ªæ¨¡å—çš„.hä¸­
 
 #include "cmsis_os2.h" 
 #include "main.h"
 #include "stdlib.h"
 #include "stdio.h"
 #include "string.h"
-#include "LED.h" // LEDµÆ
-#include "LCD.h" // lcdÆÁÄ»
-#include "motor.h" // µç»úÇı¶¯
-#include "maixcam.h" // ÉãÏñÍ·Êı¾İ½ÓÊÕ
-#include "irtracking.h" // Ñ­¼£
-#include "text.h" // ×ÖÄ£¿âÍ·ÎÄ¼ş
-#include "buzzer.h"// ·äÃùÆ÷Í·ÎÄ¼ş
-#include "pid.h"// pidÍ·ÎÄ¼ş
+#include "LED.h" // LEDç¯
+#include "LCD.h" // lcdå±å¹•
+#include "motor.h" // ç”µæœºé©±åŠ¨
+#include "maixcam.h" // æ‘„åƒå¤´æ•°æ®æ¥æ”¶
+#include "irtracking.h" // å¾ªè¿¹
+#include "text.h" // å­—æ¨¡åº“å¤´æ–‡ä»¶
+#include "buzzer.h"// èœ‚é¸£å™¨å¤´æ–‡ä»¶
+#include "pid.h"// pidå¤´æ–‡ä»¶
 #include "Usart.h"
 
-extern osSemaphoreId_t Key0_Semaphore;// °´¼ü°´ÏÂµÄĞÅºÅÁ¿
-extern osSemaphoreId_t Car_irtracking_Start_Semaphore;// Ğ¡³µ¿ªÊ¼Ñ­¼£ĞÅºÅÁ¿
-extern osSemaphoreId_t Car_ContinueDriving_Semaphore;// Ğ¡³µ¼ÌĞøĞĞÊ»µÄĞÅºÅÁ¿
-extern osSemaphoreId_t Car_Crossing_Complete_Semaphore;// Ğ¡³µÊ®×ÖÂ·¿ÚÑ­¼£Íê³ÉµÄĞÅºÅÁ¿
-extern osSemaphoreId_t maixcam_DataReady_Semaphore;// ÉãÏñÍ·Êı¾İ×¼±¸¾ÍĞ÷ĞÅºÅÁ¿
-extern osSemaphoreId_t buzzer_Semaphore;// ·äÃùÆ÷¿ØÖÆĞÅºÅÁ¿(½Úµã´¦Ïì)
-extern osSemaphoreId_t LCD_writer;// ÏÔÊ¾ÍÓÂİÒÇÊı¾İµÄĞÅºÅÁ¿
+extern osSemaphoreId_t Key0_Semaphore;// æŒ‰é”®æŒ‰ä¸‹çš„ä¿¡å·é‡
+extern osSemaphoreId_t Car_irtracking_Start_Semaphore;// å°è½¦å¼€å§‹å¾ªè¿¹ä¿¡å·é‡
+extern osSemaphoreId_t Car_ContinueDriving_Semaphore;// å°è½¦ç»§ç»­è¡Œé©¶çš„ä¿¡å·é‡
+extern osSemaphoreId_t Car_Crossing_Complete_Semaphore;// å°è½¦åå­—è·¯å£å¾ªè¿¹å®Œæˆçš„ä¿¡å·é‡
+extern osSemaphoreId_t maixcam_DataReady_Semaphore;// æ‘„åƒå¤´æ•°æ®å‡†å¤‡å°±ç»ªä¿¡å·é‡
+extern osSemaphoreId_t buzzer_Semaphore;// èœ‚é¸£å™¨æ§åˆ¶ä¿¡å·é‡(èŠ‚ç‚¹å¤„å“)
+extern osSemaphoreId_t LCD_writer;// æ˜¾ç¤ºé™€èºä»ªæ•°æ®çš„ä¿¡å·é‡
 
-extern uint8_t crossing_cnt;// Â·¿ÚÊı
-extern PID pid_motor;// µ×ÅÌÁ½¸öµç»úµÄpid½á¹¹Ìå
-extern Motor_Control_Typedef motor_control;// µç»ú¿ØÖÆ½á¹¹Ìå
+extern uint8_t crossing_cnt;// è·¯å£æ•°
+extern PID pid_motor;// åº•ç›˜ä¸¤ä¸ªç”µæœºçš„pidç»“æ„ä½“
+extern Motor_Control_Typedef motor_control;// ç”µæœºæ§åˆ¶ç»“æ„ä½“
 
 #endif

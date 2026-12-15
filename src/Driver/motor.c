@@ -1,10 +1,10 @@
-// µÁª˙«˝∂Ø¥˙¬Î
+// ÁîµÊú∫È©±Âä®‰ª£Á†Å
 #include "motor.h"
 
 void motor_Init(void)
 {
-//	TIM15->PSC = 80 - 1;// º∆ ˝∆µ¬ 1MHz
-//	TIM15->ARR = 1000 - 1;// 1ms“Á≥ˆ“ª¥Œ
+//	TIM15->PSC = 80 - 1;// ËÆ°Êï∞È¢ëÁéá1MHz
+//	TIM15->ARR = 1000 - 1;// 1msÊ∫¢Âá∫‰∏ÄÊ¨°
 	__HAL_TIM_SET_PRESCALER(&htim15,MOTOR_PWM_PSC);
 	__HAL_TIM_SET_AUTORELOAD(&htim15,MOTOR_PWM_ARR);
 	
@@ -13,12 +13,12 @@ void motor_Init(void)
 }
 
 
-// …Ë÷√’ºø’±»
-// location:—°‘Òƒƒ∏ˆ¬÷◊”
-// target_duty:’ºø’±»ƒø±Í÷µ,∑∂Œß «0%-100%,µ•Œª «"%"
+// ËÆæÁΩÆÂç†Á©∫ÊØî
+// location:ÈÄâÊã©Âì™‰∏™ËΩÆÂ≠ê
+// target_duty:Âç†Á©∫ÊØîÁõÆÊ†áÂÄº,ËåÉÂõ¥ÊòØ0%-100%,Âçï‰ΩçÊòØ"%"
 void motor_SetDuty(uint8_t location,int8_t target_duty)
 {
-	// ’ºø’±»œﬁ∑˘
+	// Âç†Á©∫ÊØîÈôêÂπÖ
 	if(target_duty >= 100)
 	{
 		target_duty = 100;
@@ -29,12 +29,12 @@ void motor_SetDuty(uint8_t location,int8_t target_duty)
 	}
 	
 	uint16_t myccr = (uint16_t)(target_duty / 100.0 * (TIM15->ARR + 1));
-	if(location == MOTOR_LEFT)// ◊Û¬÷
+	if(location == MOTOR_LEFT)// Â∑¶ËΩÆ
 	{
 //		TIM15->CCR1 = myccr;
 		__HAL_TIM_SET_COMPARE(&htim15,TIM_CHANNEL_1,myccr);
 	}
-	else if(location == MOTOR_RIGHT)// ”“¬÷
+	else if(location == MOTOR_RIGHT)// Âè≥ËΩÆ
 	{
 //		TIM15->CCR2 = myccr;
 		__HAL_TIM_SET_COMPARE(&htim15,TIM_CHANNEL_2,myccr);
@@ -44,10 +44,10 @@ void motor_SetDuty(uint8_t location,int8_t target_duty)
 
 static void motor_SetRawSpeed(int8_t left_speed,int8_t right_speed)
 {	
-	// …Ë∂®∑ΩœÚ
-	if(left_speed < 0)// µÁª˙∑¥◊™
+	// ËÆæÂÆöÊñπÂêë
+	if(left_speed < 0)// ÁîµÊú∫ÂèçËΩ¨
 	{
-		// …Ë∂®A «◊Û¬÷
+		// ËÆæÂÆöAÊòØÂ∑¶ËΩÆ
 		HAL_GPIO_WritePin(MOTOR_AIN1_GPIO_Port,MOTOR_AIN1_Pin,GPIO_PIN_RESET);
 		HAL_GPIO_WritePin(MOTOR_AIN2_GPIO_Port,MOTOR_AIN2_Pin,GPIO_PIN_SET);
 	}
@@ -56,7 +56,7 @@ static void motor_SetRawSpeed(int8_t left_speed,int8_t right_speed)
 		HAL_GPIO_WritePin(MOTOR_AIN1_GPIO_Port,MOTOR_AIN1_Pin,GPIO_PIN_SET);
 		HAL_GPIO_WritePin(MOTOR_AIN2_GPIO_Port,MOTOR_AIN2_Pin,GPIO_PIN_RESET);
 	}
-	motor_SetDuty(MOTOR_LEFT,abs(left_speed));// …Ë∂®ÀŸ∂»
+	motor_SetDuty(MOTOR_LEFT,abs(left_speed));// ËÆæÂÆöÈÄüÂ∫¶
 	
 	if(right_speed < 0)
 	{
@@ -68,11 +68,11 @@ static void motor_SetRawSpeed(int8_t left_speed,int8_t right_speed)
 		HAL_GPIO_WritePin(MOTOR_BIN1_GPIO_Port,MOTOR_BIN1_Pin,GPIO_PIN_SET);
 		HAL_GPIO_WritePin(MOTOR_BIN2_GPIO_Port,MOTOR_BIN2_Pin,GPIO_PIN_RESET);
 	}
-	motor_SetDuty(MOTOR_RIGHT,abs(right_speed));// …Ë∂®ÀŸ∂»
+	motor_SetDuty(MOTOR_RIGHT,abs(right_speed));// ËÆæÂÆöÈÄüÂ∫¶
 }
 
 
-// µÁª˙Õ£÷π
+// ÁîµÊú∫ÂÅúÊ≠¢
 /* Rewired chassis: channel A = left, B = right; positive means forward. */
 void motor_SetSpeed(int8_t left_speed, int8_t right_speed)
 {

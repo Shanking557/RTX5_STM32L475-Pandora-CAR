@@ -11,28 +11,28 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	LCD TFTÇı¶¯´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	LCD TFTé©±åŠ¨ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
-extern u16	POINT_COLOR;		//Ä¬ÈÏ»­±ÊÑÕÉ«
-extern u16	BACK_COLOR;		//Ä¬ÈÏ±³¾°ÑÕÉ«
+extern u16	POINT_COLOR;		//é»˜è®¤ç”»ç¬”é¢œè‰²
+extern u16	BACK_COLOR;		//é»˜è®¤èƒŒæ™¯é¢œè‰²
 
-//LCDµÄ¿íºÍ¸ß¶¨Òå
+//LCDçš„å®½å’Œé«˜å®šä¹‰
 #define LCD_Width 	240
 #define LCD_Height 	240
 
-//»­±ÊÑÕÉ«
+//ç”»ç¬”é¢œè‰²
 #define WHITE         	 0xFFFF
 #define BLACK         	 0x0000	  
 #define BLUE         	 0x001F  
@@ -44,22 +44,22 @@ extern u16	BACK_COLOR;		//Ä¬ÈÏ±³¾°ÑÕÉ«
 #define GREEN         	 0x07E0
 #define CYAN          	 0x7FFF
 #define YELLOW        	 0xFFE0
-#define BROWN 			 0XBC40 //×ØÉ«
-#define BRRED 			 0XFC07 //×ØºìÉ«
-#define GRAY  			 0X8430 //»ÒÉ«
-//GUIÑÕÉ«
+#define BROWN 			 0XBC40 //æ£•è‰²
+#define BRRED 			 0XFC07 //æ£•çº¢è‰²
+#define GRAY  			 0X8430 //ç°è‰²
+//GUIé¢œè‰²
 
-#define DARKBLUE      	 0X01CF	//ÉîÀ¶É«
-#define LIGHTBLUE      	 0X7D7C	//Ç³À¶É«  
-#define GRAYBLUE       	 0X5458 //»ÒÀ¶É«
-//ÒÔÉÏÈıÉ«ÎªPANELµÄÑÕÉ« 
+#define DARKBLUE      	 0X01CF	//æ·±è“è‰²
+#define LIGHTBLUE      	 0X7D7C	//æµ…è“è‰²
+#define GRAYBLUE       	 0X5458 //ç°è“è‰²
+//ä»¥ä¸Šä¸‰è‰²ä¸ºPANELçš„é¢œè‰²
  
-#define LIGHTGREEN     	 0X841F //Ç³ÂÌÉ«
-//#define LIGHTGRAY        0XEF5B //Ç³»ÒÉ«(PANNEL)
-#define LGRAY 			 0XC618 //Ç³»ÒÉ«(PANNEL),´°Ìå±³¾°É«
+#define LIGHTGREEN     	 0X841F //æµ…ç»¿è‰²
+//#define LIGHTGRAY        0XEF5B //æµ…ç°è‰²(PANNEL)
+#define LGRAY 			 0XC618 //æµ…ç°è‰²(PANNEL),çª—ä½“èƒŒæ™¯è‰²
 
-#define LGRAYBLUE        0XA651 //Ç³»ÒÀ¶É«(ÖĞ¼ä²ãÑÕÉ«)
-#define LBBLUE           0X2B12 //Ç³×ØÀ¶É«(Ñ¡ÔñÌõÄ¿µÄ·´É«)
+#define LGRAYBLUE        0XA651 //æµ…ç°è“è‰²(ä¸­é—´å±‚é¢œè‰²)
+#define LBBLUE           0X2B12 //æµ…æ£•è“è‰²(é€‰æ‹©æ¡ç›®çš„åè‰²)
 
 
 
@@ -75,25 +75,25 @@ extern u16	BACK_COLOR;		//Ä¬ÈÏ±³¾°ÑÕÉ«
 #define	LCD_CS(n)		(n?HAL_GPIO_WritePin(GPIOD,GPIO_PIN_7,GPIO_PIN_SET):HAL_GPIO_WritePin(GPIOD,GPIO_PIN_7,GPIO_PIN_RESET))
 
 
-void LCD_Init(void);																	//³õÊ¼»¯
-void LCD_DisplayOn(void);																//¿ªÏÔÊ¾
-void LCD_DisplayOff(void);																//¹ØÏÔÊ¾
-void LCD_Write_HalfWord(const u16 da);													//Ğ´°ë¸ö×Ö½ÚÊı¾İµ½LCD
-void LCD_Address_Set(u16 x1, u16 y1, u16 x2, u16 y2);									//ÉèÖÃÊı¾İÏÔÊ¾ÇøÓò
-void LCD_Clear(u16 color);																//ÇåÆÁ
-void LCD_Fill(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16 color);				//Ìî³äµ¥É«
-void LCD_Fill_Buf(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16* clr_buf);		//Ìî³äBUF
-void LCD_Draw_Point(u16 x, u16 y);														//»­µã
-void LCD_Draw_ColorPoint(u16 x, u16 y,u16 color);										//»­´øÑÕÉ«µã
-void LCD_DrawLine(u16 x1, u16 y1, u16 x2, u16 y2);										//»­Ïß
-void LCD_DrawRectangle(u16 x1, u16 y1, u16 x2, u16 y2);									//»­¾ØĞÎ
-void LCD_Draw_Circle(u16 x0, u16 y0, u8 r);												//»­Ô²
-void LCD_ShowChar(u16 x, u16 y, char chr, u8 size);										//ÏÔÊ¾Ò»¸ö×Ö·û
-void LCD_ShowNum(u16 x,u16 y,u32 num,u8 len,u8 size);									//ÏÔÊ¾Ò»¸öÊı×Ö
-void LCD_ShowxNum(u16 x,u16 y,u32 num,u8 len,u8 size,u8 mode);							//ÏÔÊ¾Êı×Ö
-void LCD_ShowString(u16 x,u16 y,u16 width,u16 height,u8 size,char *p);					//ÏÔÊ¾×Ö·û´®
-void LCD_Show_Image(u16 x, u16 y, u16 width, u16 height, const u8 *p);					//ÏÔÊ¾Í¼Æ¬
-void Display_ALIENTEK_LOGO(u16 x,u16 y);												//ÏÔÊ¾ALIENTEK LOGO
+void LCD_Init(void);																	//åˆå§‹åŒ–
+void LCD_DisplayOn(void);																//å¼€æ˜¾ç¤º
+void LCD_DisplayOff(void);																//å…³æ˜¾ç¤º
+void LCD_Write_HalfWord(const u16 da);													//å†™åŠä¸ªå­—èŠ‚æ•°æ®åˆ°LCD
+void LCD_Address_Set(u16 x1, u16 y1, u16 x2, u16 y2);									//è®¾ç½®æ•°æ®æ˜¾ç¤ºåŒºåŸŸ
+void LCD_Clear(u16 color);																//æ¸…å±
+void LCD_Fill(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16 color);				//å¡«å……å•è‰²
+void LCD_Fill_Buf(u16 x_start, u16 y_start, u16 x_end, u16 y_end, u16* clr_buf);		//å¡«å……BUF
+void LCD_Draw_Point(u16 x, u16 y);														//ç”»ç‚¹
+void LCD_Draw_ColorPoint(u16 x, u16 y,u16 color);										//ç”»å¸¦é¢œè‰²ç‚¹
+void LCD_DrawLine(u16 x1, u16 y1, u16 x2, u16 y2);										//ç”»çº¿
+void LCD_DrawRectangle(u16 x1, u16 y1, u16 x2, u16 y2);									//ç”»çŸ©å½¢
+void LCD_Draw_Circle(u16 x0, u16 y0, u8 r);												//ç”»åœ†
+void LCD_ShowChar(u16 x, u16 y, char chr, u8 size);										//æ˜¾ç¤ºä¸€ä¸ªå­—ç¬¦
+void LCD_ShowNum(u16 x,u16 y,u32 num,u8 len,u8 size);									//æ˜¾ç¤ºä¸€ä¸ªæ•°å­—
+void LCD_ShowxNum(u16 x,u16 y,u32 num,u8 len,u8 size,u8 mode);							//æ˜¾ç¤ºæ•°å­—
+void LCD_ShowString(u16 x,u16 y,u16 width,u16 height,u8 size,char *p);					//æ˜¾ç¤ºå­—ç¬¦ä¸²
+void LCD_Show_Image(u16 x, u16 y, u16 width, u16 height, const u8 *p);					//æ˜¾ç¤ºå›¾ç‰‡
+void Display_ALIENTEK_LOGO(u16 x,u16 y);												//æ˜¾ç¤ºALIENTEK LOGO
 
 #endif
 

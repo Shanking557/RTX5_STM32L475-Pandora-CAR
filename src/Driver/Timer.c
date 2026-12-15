@@ -17,9 +17,9 @@ void TIM2_Init(void)
 	TIM_MasterConfigTypeDef sMasterConfig = {0};
 	
 	htim2.Instance = TIM2;
-	htim2.Init.Prescaler = 8000-1;	//кД╢С0xFFFF
+	htim2.Init.Prescaler = 8000-1;	//Х≥╫Е╓╖0xFFFF
 	htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-	htim2.Init.Period = 5000-1;	//кД╢С0xFFFF       500ms
+	htim2.Init.Period = 5000-1;	//Х≥╫Е╓╖0xFFFF       500ms
 	htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
 	htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
 	HAL_TIM_Base_Init(&htim2);
@@ -40,8 +40,8 @@ void HAL_TIM_Base_MspInit(TIM_HandleTypeDef* tim_baseHandle)
 	if(tim_baseHandle->Instance==TIM2)
 	{
 		__HAL_RCC_TIM2_CLK_ENABLE();
-		HAL_NVIC_SetPriority(TIM2_IRQn,1,3);    //иХжцжп╤осеох╪╤ё╛гюу╪сеох╪╤1ё╛вссеох╪╤3
-		HAL_NVIC_EnableIRQ(TIM2_IRQn);          //©╙фТITM3жп╤о   
+		HAL_NVIC_SetPriority(TIM2_IRQn,1,3);    //Х╝╬Г╫╝Д╦╜Ф√╜Д╪≤Е┘┬Г╨╖О╪▄Ф┼╒Е█═Д╪≤Е┘┬Г╨╖1О╪▄Е╜░Д╪≤Е┘┬Г╨╖3
+		HAL_NVIC_EnableIRQ(TIM2_IRQn);          //Е╪─Е░╞ITM3Д╦╜Ф√╜
 	}
 }
 

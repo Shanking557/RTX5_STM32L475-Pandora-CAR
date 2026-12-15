@@ -9,60 +9,60 @@
 			\_| |_/\_____/\___/ \____/ \_| \_/  \_/  \____/ \_| \_/
 
  *	******************************************************************************
- *	±¾³ÌĞòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßĞí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
- *	ALIENTEK Pandora STM32L475 IOT¿ª·¢°å
- *	ÄÚ´æ¹ÜÀí´úÂë
- *	ÕıµãÔ­×Ó@ALIENTEK
- *	¼¼ÊõÂÛÌ³:www.openedv.com
- *	´´½¨ÈÕÆÚ:2018/10/27
- *	°æ±¾£ºV1.0
- *	°æÈ¨ËùÓĞ£¬µÁ°æ±Ø¾¿¡£
- *	Copyright(C) ¹ãÖİÊĞĞÇÒíµç×Ó¿Æ¼¼ÓĞÏŞ¹«Ë¾ 2014-2024
+ *	æœ¬ç¨‹åºåªä¾›å­¦ä¹ ä½¿ç”¨ï¼Œæœªç»ä½œè€…è®¸å¯ï¼Œä¸å¾—ç”¨äºå…¶å®ƒä»»ä½•ç”¨é€”
+ *	ALIENTEK Pandora STM32L475 IOTå¼€å‘æ¿
+ *	å†…å­˜ç®¡ç†ä»£ç 
+ *	æ­£ç‚¹åŸå­@ALIENTEK
+ *	æŠ€æœ¯è®ºå›:www.openedv.com
+ *	åˆ›å»ºæ—¥æœŸ:2018/10/27
+ *	ç‰ˆæœ¬ï¼šV1.0
+ *	ç‰ˆæƒæ‰€æœ‰ï¼Œç›—ç‰ˆå¿…ç©¶ã€‚
+ *	Copyright(C) å¹¿å·å¸‚æ˜Ÿç¿¼ç”µå­ç§‘æŠ€æœ‰é™å…¬å¸ 2014-2024
  *	All rights reserved
  *	******************************************************************************
- *	³õÊ¼°æ±¾
+ *	åˆå§‹ç‰ˆæœ¬
  *	******************************************************************************/
 
-//AC5°æ±¾
-//ÄÚ´æ³Ø(32×Ö½Ú¶ÔÆë)
-//__align(32) u8 mem1base[MEM1_MAX_SIZE];													//ÄÚ²¿SRAM1ÄÚ´æ³Ø
-//__align(32) u8 mem2base[MEM2_MAX_SIZE] __attribute__((at(0X10000000)));					//ÄÚ²¿SRAM2ÄÚ´æ³Ø
-////ÄÚ´æ¹ÜÀí±í
-//u32 mem1mapbase[MEM1_ALLOC_TABLE_SIZE];													//ÄÚ²¿SRAM1ÄÚ´æ³ØMAP
-//u32 mem2mapbase[MEM2_ALLOC_TABLE_SIZE] __attribute__((at(0X10000000 + MEM2_MAX_SIZE)));	//ÄÚ²¿SRAM2ÄÚ´æ³ØMAP
+//AC5ç‰ˆæœ¬
+//å†…å­˜æ± (32å­—èŠ‚å¯¹é½)
+//__align(32) u8 mem1base[MEM1_MAX_SIZE];													//å†…éƒ¨SRAM1å†…å­˜æ± 
+//__align(32) u8 mem2base[MEM2_MAX_SIZE] __attribute__((at(0X10000000)));					//å†…éƒ¨SRAM2å†…å­˜æ± 
+////å†…å­˜ç®¡ç†è¡¨
+//u32 mem1mapbase[MEM1_ALLOC_TABLE_SIZE];													//å†…éƒ¨SRAM1å†…å­˜æ± MAP
+//u32 mem2mapbase[MEM2_ALLOC_TABLE_SIZE] __attribute__((at(0X10000000 + MEM2_MAX_SIZE)));	//å†…éƒ¨SRAM2å†…å­˜æ± MAP
 
 
-//AC6°æ±¾
-__attribute__((aligned(32))) u8 mem1base[MEM1_MAX_SIZE]; // ÄÚ²¿SRAM1ÄÚ´æ³Ø
-// SRAM2ÆğÊ¼µØÖ· 0x10000000
+//AC6ç‰ˆæœ¬
+__attribute__((aligned(32))) u8 mem1base[MEM1_MAX_SIZE]; // å†…éƒ¨SRAM1å†…å­˜æ± 
+// SRAM2èµ·å§‹åœ°å€ 0x10000000
 __attribute__((aligned(32))) u8 mem2base[MEM2_MAX_SIZE] __attribute__((section(".ARM.__at_0x10000000"))); 
-// ÄÚ´æ¹ÜÀí±í
-u32 mem1mapbase[MEM1_ALLOC_TABLE_SIZE]; // ÄÚ²¿SRAM1ÄÚ´æ³ØMAP
-// ĞŞ¸´µã£º¼ÆËã³öÆ«ÒÆµØÖ· 0x10000000 + 0x7800 = 0x10007800
-// ÕâÀïµÄ 0x7800 ¾ÍÊÇÄãµÄ 30*1024
+// å†…å­˜ç®¡ç†è¡¨
+u32 mem1mapbase[MEM1_ALLOC_TABLE_SIZE]; // å†…éƒ¨SRAM1å†…å­˜æ± MAP
+// ä¿®å¤ç‚¹ï¼šè®¡ç®—å‡ºåç§»åœ°å€ 0x10000000 + 0x7800 = 0x10007800
+// è¿™é‡Œçš„ 0x7800 å°±æ˜¯ä½ çš„ 30*1024
 u32 mem2mapbase[MEM2_ALLOC_TABLE_SIZE] __attribute__((section(".ARM.__at_0x10007800")));
 
-//ÄÚ´æ¹ÜÀí²ÎÊı
-const u32 memtblsize[SRAMBANK] = {MEM1_ALLOC_TABLE_SIZE, MEM2_ALLOC_TABLE_SIZE};			//ÄÚ´æ±í´óĞ¡
-const u32 memblksize[SRAMBANK] = {MEM1_BLOCK_SIZE, MEM2_BLOCK_SIZE};						//ÄÚ´æ·Ö¿é´óĞ¡
-const u32 memsize[SRAMBANK] = {MEM1_MAX_SIZE, MEM2_MAX_SIZE};								//ÄÚ´æ×Ü´óĞ¡
+//å†…å­˜ç®¡ç†å‚æ•°
+const u32 memtblsize[SRAMBANK] = {MEM1_ALLOC_TABLE_SIZE, MEM2_ALLOC_TABLE_SIZE};			//å†…å­˜è¡¨å¤§å°
+const u32 memblksize[SRAMBANK] = {MEM1_BLOCK_SIZE, MEM2_BLOCK_SIZE};						//å†…å­˜åˆ†å—å¤§å°
+const u32 memsize[SRAMBANK] = {MEM1_MAX_SIZE, MEM2_MAX_SIZE};								//å†…å­˜æ€»å¤§å°
 
-//ÄÚ´æ¹ÜÀí¿ØÖÆÆ÷
+//å†…å­˜ç®¡ç†æ§åˆ¶å™¨
 struct _m_mallco_dev mallco_dev =
 {
-    my_mem_init,						//ÄÚ´æ³õÊ¼»¯
-    my_mem_perused,						//ÄÚ´æÊ¹ÓÃÂÊ
-    mem1base, mem2base,			//ÄÚ´æ³Ø
-    mem1mapbase, mem2mapbase, //ÄÚ´æ¹ÜÀí×´Ì¬±í
-    0, 0,  		 					//ÄÚ´æ¹ÜÀíÎ´¾ÍĞ÷
+    my_mem_init,						//å†…å­˜åˆå§‹åŒ–
+    my_mem_perused,						//å†…å­˜ä½¿ç”¨ç‡
+    mem1base, mem2base,			//å†…å­˜æ± 
+    mem1mapbase, mem2mapbase, //å†…å­˜ç®¡ç†çŠ¶æ€è¡¨
+    0, 0,  		 					//å†…å­˜ç®¡ç†æœªå°±ç»ª
 };
 
 /**
- * @brief	¸´ÖÆÄÚ´æ
+ * @brief	å¤åˆ¶å†…å­˜
  *
- * @param   *des	Ä¿µÄµØÖ·
- * @param   *stc	Ô´µØÖ·
- * @param   n		ĞèÒª¸´ÖÆµÄÄÚ´æ³¤¶È(×Ö½ÚÎªµ¥Î»)
+ * @param   *des	ç›®çš„åœ°å€
+ * @param   *stc	æºåœ°å€
+ * @param   n		éœ€è¦å¤åˆ¶çš„å†…å­˜é•¿åº¦(å­—èŠ‚ä¸ºå•ä½)
  *
  * @return  void
  */
@@ -75,11 +75,11 @@ void mymemcpy(void *des, void *src, u32 n)
 }
 
 /**
- * @brief	ÉèÖÃÄÚ´æ
+ * @brief	è®¾ç½®å†…å­˜
  *
- * @param   *s		ÄÚ´æÊ×µØÖ·
- * @param   c		ÒªÉèÖÃµÄÖµ
- * @param   count	ĞèÒªÉèÖÃµÄÄÚ´æ´óĞ¡(×Ö½ÚÎªµ¥Î»)
+ * @param   *s		å†…å­˜é¦–åœ°å€
+ * @param   c		è¦è®¾ç½®çš„å€¼
+ * @param   count	éœ€è¦è®¾ç½®çš„å†…å­˜å¤§å°(å­—èŠ‚ä¸ºå•ä½)
  *
  * @return  void
  */
@@ -91,24 +91,24 @@ void mymemset(void *s, u8 c, u32 count)
 }
 
 /**
- * @brief	ÄÚ´æ¹ÜÀí³õÊ¼»¯
+ * @brief	å†…å­˜ç®¡ç†åˆå§‹åŒ–
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
+ * @param   memx	æ‰€å±å†…å­˜å—
  *
  * @return  void
  */
 void my_mem_init(u8 memx)
 {
-    mymemset(mallco_dev.memmap[memx], 0, memtblsize[memx] * 4);	//ÄÚ´æ×´Ì¬±íÊı¾İÇåÁã
-    mallco_dev.memrdy[memx] = 1;								//ÄÚ´æ¹ÜÀí³õÊ¼»¯OK
+    mymemset(mallco_dev.memmap[memx], 0, memtblsize[memx] * 4);	//å†…å­˜çŠ¶æ€è¡¨æ•°æ®æ¸…é›¶
+    mallco_dev.memrdy[memx] = 1;								//å†…å­˜ç®¡ç†åˆå§‹åŒ–OK
 }
 
 /**
- * @brief	»ñÈ¡ÄÚ´æÊ¹ÓÃÂÊ
+ * @brief	è·å–å†…å­˜ä½¿ç”¨ç‡
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
+ * @param   memx	æ‰€å±å†…å­˜å—
  *
- * @return  u16		Ê¹ÓÃÂÊ(À©´óÁË10±¶,0~1000,´ú±í0.0%~100.0%)
+ * @return  u16		ä½¿ç”¨ç‡(æ‰©å¤§äº†10å€,0~1000,ä»£è¡¨0.0%~100.0%)
  */
 u16 my_mem_perused(u8 memx)
 {
@@ -124,72 +124,72 @@ u16 my_mem_perused(u8 memx)
 }
 
 /**
- * @brief	ÄÚ´æ·ÖÅä(ÄÚ²¿µ÷ÓÃ)
+ * @brief	å†…å­˜åˆ†é…(å†…éƒ¨è°ƒç”¨)
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
- * @param   size	Òª·ÖÅäµÄÄÚ´æ´óĞ¡(×Ö½Ú)
+ * @param   memx	æ‰€å±å†…å­˜å—
+ * @param   size	è¦åˆ†é…çš„å†…å­˜å¤§å°(å­—èŠ‚)
  *
- * @return  u32		0XFFFFFFFF,´ú±í´íÎó;ÆäËû,ÄÚ´æÆ«ÒÆµØÖ·
+ * @return  u32		0XFFFFFFFF,ä»£è¡¨é”™è¯¯;å…¶ä»–,å†…å­˜åç§»åœ°å€
  */
 u32 my_mem_malloc(u8 memx, u32 size)
 {
     signed long offset = 0;
-    u32 nmemb;	//ĞèÒªµÄÄÚ´æ¿éÊı
-    u32 cmemb = 0; //Á¬Ğø¿ÕÄÚ´æ¿éÊı
+    u32 nmemb;	//éœ€è¦çš„å†…å­˜å—æ•°
+    u32 cmemb = 0; //è¿ç»­ç©ºå†…å­˜å—æ•°
     u32 i;
 
-    if(!mallco_dev.memrdy[memx])mallco_dev.init(memx);//Î´³õÊ¼»¯,ÏÈÖ´ĞĞ³õÊ¼»¯
+    if(!mallco_dev.memrdy[memx])mallco_dev.init(memx);//æœªåˆå§‹åŒ–,å…ˆæ‰§è¡Œåˆå§‹åŒ–
 
-    if(size == 0)return 0XFFFFFFFF; //²»ĞèÒª·ÖÅä
+    if(size == 0)return 0XFFFFFFFF; //ä¸éœ€è¦åˆ†é…
 
-    nmemb = size / memblksize[memx];  	//»ñÈ¡ĞèÒª·ÖÅäµÄÁ¬ĞøÄÚ´æ¿éÊı
+    nmemb = size / memblksize[memx];  	//è·å–éœ€è¦åˆ†é…çš„è¿ç»­å†…å­˜å—æ•°
 
     if(size % memblksize[memx])nmemb++;
 
-    for(offset = memtblsize[memx] - 1; offset >= 0; offset--) //ËÑË÷Õû¸öÄÚ´æ¿ØÖÆÇø
+    for(offset = memtblsize[memx] - 1; offset >= 0; offset--) //æœç´¢æ•´ä¸ªå†…å­˜æ§åˆ¶åŒº
     {
-        if(!mallco_dev.memmap[memx][offset])cmemb++;//Á¬Ğø¿ÕÄÚ´æ¿éÊıÔö¼Ó
+        if(!mallco_dev.memmap[memx][offset])cmemb++;//è¿ç»­ç©ºå†…å­˜å—æ•°å¢åŠ 
 
-        else cmemb = 0;								//Á¬ĞøÄÚ´æ¿éÇåÁã
+        else cmemb = 0;								//è¿ç»­å†…å­˜å—æ¸…é›¶
 
-        if(cmemb == nmemb)							//ÕÒµ½ÁËÁ¬Ğønmemb¸ö¿ÕÄÚ´æ¿é
+        if(cmemb == nmemb)							//æ‰¾åˆ°äº†è¿ç»­nmembä¸ªç©ºå†…å­˜å—
         {
-            for(i = 0; i < nmemb; i++)  					//±ê×¢ÄÚ´æ¿é·Ç¿Õ
+            for(i = 0; i < nmemb; i++)  					//æ ‡æ³¨å†…å­˜å—éç©º
             {
                 mallco_dev.memmap[memx][offset + i] = nmemb;
             }
 
-            return (offset * memblksize[memx]); //·µ»ØÆ«ÒÆµØÖ·
+            return (offset * memblksize[memx]); //è¿”å›åç§»åœ°å€
         }
     }
 
-    return 0XFFFFFFFF;//Î´ÕÒµ½·ûºÏ·ÖÅäÌõ¼şµÄÄÚ´æ¿é
+    return 0XFFFFFFFF;//æœªæ‰¾åˆ°ç¬¦åˆåˆ†é…æ¡ä»¶çš„å†…å­˜å—
 }
 
 /**
- * @brief	ÊÍ·ÅÄÚ´æ(ÄÚ²¿µ÷ÓÃ)
+ * @brief	é‡Šæ”¾å†…å­˜(å†…éƒ¨è°ƒç”¨)
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
- * @param   offset	ÄÚ´æµØÖ·Æ«ÒÆ
+ * @param   memx	æ‰€å±å†…å­˜å—
+ * @param   offset	å†…å­˜åœ°å€åç§»
  *
- * @return  u8		0,ÊÍ·Å³É¹¦;1,ÊÍ·ÅÊ§°Ü;
+ * @return  u8		0,é‡Šæ”¾æˆåŠŸ;1,é‡Šæ”¾å¤±è´¥;
  */
 u8 my_mem_free(u8 memx, u32 offset)
 {
     int i;
 
-    if(!mallco_dev.memrdy[memx])//Î´³õÊ¼»¯,ÏÈÖ´ĞĞ³õÊ¼»¯
+    if(!mallco_dev.memrdy[memx])//æœªåˆå§‹åŒ–,å…ˆæ‰§è¡Œåˆå§‹åŒ–
     {
         mallco_dev.init(memx);
-        return 1;//Î´³õÊ¼»¯
+        return 1;//æœªåˆå§‹åŒ–
     }
 
-    if(offset < memsize[memx]) //Æ«ÒÆÔÚÄÚ´æ³ØÄÚ.
+    if(offset < memsize[memx]) //åç§»åœ¨å†…å­˜æ± å†….
     {
-        int index = offset / memblksize[memx];			//Æ«ÒÆËùÔÚÄÚ´æ¿éºÅÂë
-        int nmemb = mallco_dev.memmap[memx][index];	//ÄÚ´æ¿éÊıÁ¿
+        int index = offset / memblksize[memx];			//åç§»æ‰€åœ¨å†…å­˜å—å·ç 
+        int nmemb = mallco_dev.memmap[memx][index];	//å†…å­˜å—æ•°é‡
 
-        for(i = 0; i < nmemb; i++)  						//ÄÚ´æ¿éÇåÁã
+        for(i = 0; i < nmemb; i++)  						//å†…å­˜å—æ¸…é›¶
         {
             mallco_dev.memmap[memx][index + i] = 0;
         }
@@ -197,14 +197,14 @@ u8 my_mem_free(u8 memx, u32 offset)
         return 0;
     }
 
-    else return 2; //Æ«ÒÆ³¬ÇøÁË.
+    else return 2; //åç§»è¶…åŒºäº†.
 }
 
 /**
- * @brief	ÊÍ·ÅÄÚ´æ(Íâ²¿µ÷ÓÃ)
+ * @brief	é‡Šæ”¾å†…å­˜(å¤–éƒ¨è°ƒç”¨)
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
- * @param   ptr		ÄÚ´æÊ×µØÖ·
+ * @param   memx	æ‰€å±å†…å­˜å—
+ * @param   ptr		å†…å­˜é¦–åœ°å€
  *
  * @return  void
  */
@@ -212,19 +212,19 @@ void myfree(u8 memx, void *ptr)
 {
     u32 offset;
 
-    if(ptr == NULL)return; //µØÖ·Îª0.
+    if(ptr == NULL)return; //åœ°å€ä¸º0.
 
     offset = (u32)ptr - (u32)mallco_dev.membase[memx];
-    my_mem_free(memx, offset);	//ÊÍ·ÅÄÚ´æ
+    my_mem_free(memx, offset);	//é‡Šæ”¾å†…å­˜
 }
 
 /**
- * @brief	·ÖÅäÄÚ´æ(Íâ²¿µ÷ÓÃ)
+ * @brief	åˆ†é…å†…å­˜(å¤–éƒ¨è°ƒç”¨)
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
- * @param   size	ÄÚ´æ´óĞ¡(×Ö½Ú)
+ * @param   memx	æ‰€å±å†…å­˜å—
+ * @param   size	å†…å­˜å¤§å°(å­—èŠ‚)
  *
- * @return  void*	·ÖÅäµ½µÄÄÚ´æÊ×µØÖ·
+ * @return  void*	åˆ†é…åˆ°çš„å†…å­˜é¦–åœ°å€
  */
 void *mymalloc(u8 memx, u32 size)
 {
@@ -237,13 +237,13 @@ void *mymalloc(u8 memx, u32 size)
 }
 
 /**
- * @brief	ÖØĞÂ·ÖÅäÄÚ´æ(Íâ²¿µ÷ÓÃ)
+ * @brief	é‡æ–°åˆ†é…å†…å­˜(å¤–éƒ¨è°ƒç”¨)
  *
- * @param   memx	ËùÊôÄÚ´æ¿é
- * @param   *ptr	¾ÉÄÚ´æÊ×µØÖ·
- * @param   size	Òª·ÖÅäµÄÄÚ´æ´óĞ¡(×Ö½Ú)
+ * @param   memx	æ‰€å±å†…å­˜å—
+ * @param   *ptr	æ—§å†…å­˜é¦–åœ°å€
+ * @param   size	è¦åˆ†é…çš„å†…å­˜å¤§å°(å­—èŠ‚)
  *
- * @return  void*	ĞÂ·ÖÅäµ½µÄÄÚ´æÊ×µØÖ·
+ * @return  void*	æ–°åˆ†é…åˆ°çš„å†…å­˜é¦–åœ°å€
  */
 void *myrealloc(u8 memx, void *ptr, u32 size)
 {
@@ -254,9 +254,9 @@ void *myrealloc(u8 memx, void *ptr, u32 size)
 
     else
     {
-        mymemcpy((void*)((u32)mallco_dev.membase[memx] + offset), ptr, size);	//¿½±´¾ÉÄÚ´æÄÚÈİµ½ĞÂÄÚ´æ
-        myfree(memx, ptr);  											  		//ÊÍ·Å¾ÉÄÚ´æ
-        return (void*)((u32)mallco_dev.membase[memx] + offset);  				//·µ»ØĞÂÄÚ´æÊ×µØÖ·
+        mymemcpy((void*)((u32)mallco_dev.membase[memx] + offset), ptr, size);	//æ‹·è´æ—§å†…å­˜å†…å®¹åˆ°æ–°å†…å­˜
+        myfree(memx, ptr);  											  		//é‡Šæ”¾æ—§å†…å­˜
+        return (void*)((u32)mallco_dev.membase[memx] + offset);  				//è¿”å›æ–°å†…å­˜é¦–åœ°å€
     }
 }
 

@@ -35,12 +35,12 @@
 
 #define DEFAULT_ICM_HZ  (20)
 
-//q30£¬q16¸ñÊ½,long×ªfloatÊ±µÄ³ıÊı.
+//q30ï¼Œq16æ ¼å¼,longè½¬floatæ—¶çš„é™¤æ•°.
 #define q30  1073741824.0f
 #define q16  65536.0f
 
 
-//ÍÓÂİÒÇ·½ÏòÉèÖÃ
+//é™€èºä»ªæ–¹å‘è®¾ç½®
 static signed char gyro_orientation[9] = { 1, 0, 0,
                                            0, 1, 0,
                                            0, 0, 1};
@@ -83,8 +83,8 @@ static void get_tick_count(unsigned long *time);
 #define i2c_write   MPU_Write_Len
 #define i2c_read    MPU_Read_Len 
 #define get_ms      get_tick_count
-#define log_i       printf		//´òÓ¡ĞÅÏ¢
-#define log_e       printf		//´òÓ¡ĞÅÏ¢
+#define log_i       printf		//æ‰“å°ä¿¡æ¯
+#define log_e       printf		//æ‰“å°ä¿¡æ¯
 #define min(a,b) ((a<b)?a:b)
 
 
@@ -93,7 +93,7 @@ static void get_tick_count(unsigned long *time);
 //#endif
 
 
-//¿Õº¯Êı,Î´ÓÃµ½.
+//ç©ºå‡½æ•°,æœªç”¨åˆ°.
 static void get_tick_count(unsigned long *time)
 {
     //*time=(unsigned long)HAL_GetTick();
@@ -2464,11 +2464,11 @@ lp_int_restore:
 }
 
 /**
- * @brief	ICM20608³õÊ¼»¯£¬MPL³õÊ¼»¯
+ * @brief	ICM20608åˆå§‹åŒ–ï¼ŒMPLåˆå§‹åŒ–
  *
  * @param   void
  *
- * @return  u8		0,Õı³££¬ÆäËû,Ê§°Ü
+ * @return  u8		0,æ­£å¸¸ï¼Œå…¶ä»–,å¤±è´¥
  */
 u8 mpu_mpl_init(void)
 {
@@ -2476,11 +2476,11 @@ u8 mpu_mpl_init(void)
 	unsigned char accel_fsr;
     unsigned short gyro_rate, gyro_fsr;
 	
-//	IIC_Init(); 		        //³õÊ¼»¯IIC×ÜÏß
+//	IIC_Init(); 		        //åˆå§‹åŒ–IICæ€»çº¿
 	
-	if( icm_init() == 0 )				//³õÊ¼»¯ICM20608
+	if( icm_init() == 0 )				//åˆå§‹åŒ–ICM20608
 	{
-		res = inv_init_mpl();	//³õÊ¼»¯MPL
+		res = inv_init_mpl();	//åˆå§‹åŒ–MPL
 		if (res)	return 2;
 
 		inv_enable_quaternion();
@@ -2515,13 +2515,13 @@ u8 mpu_mpl_init(void)
 }
 
 /**
- * @brief	µÃµ½mpl´¦ÀíºóµÄÊı¾İ(×¢Òâ,±¾º¯ÊıĞèÒª±È½Ï¶à¶ÑÕ»,¾Ö²¿±äÁ¿ÓĞµã¶à)
+ * @brief	å¾—åˆ°mplå¤„ç†åçš„æ•°æ®(æ³¨æ„,æœ¬å‡½æ•°éœ€è¦æ¯”è¾ƒå¤šå †æ ˆ,å±€éƒ¨å˜é‡æœ‰ç‚¹å¤š)
  *
- * @param   pitch	¸©Ñö½Ç ¾«¶È:0.1¡ã   ·¶Î§:-90.0¡ã <---> +90.0¡ã
- * @param   roll	ºá¹ö½Ç  ¾«¶È:0.1¡ã   ·¶Î§:-180.0¡ã<---> +180.0¡ã
- * @param   yaw		º½Ïò½Ç   ¾«¶È:0.1¡ã   ·¶Î§:-180.0¡ã<---> +180.0¡ã
+ * @param   pitch	ä¿¯ä»°è§’ ç²¾åº¦:0.1Â°   èŒƒå›´:-90.0Â° <---> +90.0Â°
+ * @param   roll	æ¨ªæ»šè§’  ç²¾åº¦:0.1Â°   èŒƒå›´:-180.0Â°<---> +180.0Â°
+ * @param   yaw		èˆªå‘è§’   ç²¾åº¦:0.1Â°   èŒƒå›´:-180.0Â°<---> +180.0Â°
  *
- * @return  u8		0,Õı³££¬ÆäËû,Ê§°Ü
+ * @return  u8		0,æ­£å¸¸ï¼Œå…¶ä»–,å¤±è´¥
  */
 short gyro[3], accel_short[3];
 u8 mpu_mpl_get_data(float *pitch,float *roll,float *yaw)
@@ -2536,16 +2536,16 @@ u8 mpu_mpl_get_data(float *pitch,float *roll,float *yaw)
 
     if(sensors&INV_XYZ_GYRO)
     {
-        inv_build_gyro(gyro,timestamp);          //°ÑĞÂÊı¾İ·¢ËÍ¸øMPL
-        icm_get_temperature(&temperature,&timestamp);//¶ÁÈ¡ÎÂ¶È
-        inv_build_temp(temperature,timestamp);   //°ÑÎÂ¶ÈÖµ·¢¸øMPL£¬Ö»ÓĞÍÓÂİÒÇĞèÒªÎÂ¶ÈÖµ
+        inv_build_gyro(gyro,timestamp);          //æŠŠæ–°æ•°æ®å‘é€ç»™MPL
+        icm_get_temperature(&temperature,&timestamp);//è¯»å–æ¸©åº¦
+        inv_build_temp(temperature,timestamp);   //æŠŠæ¸©åº¦å€¼å‘ç»™MPLï¼Œåªæœ‰é™€èºä»ªéœ€è¦æ¸©åº¦å€¼
     }
     if(sensors&INV_XYZ_ACCEL)
     {
         accel[0] = (long)accel_short[0];
         accel[1] = (long)accel_short[1];
         accel[2] = (long)accel_short[2];
-        inv_build_accel(accel,0,timestamp);      //°Ñ¼ÓËÙ¶ÈÖµ·¢¸øMPL
+        inv_build_accel(accel,0,timestamp);      //æŠŠåŠ é€Ÿåº¦å€¼å‘ç»™MPL
     }
 	
     inv_execute_on_data();

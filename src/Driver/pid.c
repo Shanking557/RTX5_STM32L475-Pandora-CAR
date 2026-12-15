@@ -1,6 +1,6 @@
 #include "pid.h"
 
-// pid³õÊ¼»¯
+// pidåˆå§‹åŒ–
 void pid_Init(PID* pid,float kp,float ki,float kd,int max_out)
 {
 	pid->kp = kp;
@@ -13,7 +13,7 @@ void pid_Init(PID* pid,float kp,float ki,float kd,int max_out)
 	pid->max_out = max_out;
 }
 
-// pid¼ÆËã
+// pidè®¡ç®—
 void pid_Calc(PID* pid,int error)
 {
 	pid->last_error = pid->error;
@@ -22,7 +22,7 @@ void pid_Calc(PID* pid,int error)
 	
 	pid->p_out = pid->kp * pid->error + pid->ki * pid->sum_error + pid->kd * (pid->error - pid->last_error);
 	
-	// Êä³öÏÞ·ù
+	// è¾“å‡ºé™å¹…
 	if(pid->p_out > pid->max_out)
 	{
 		pid->p_out = pid->max_out;

@@ -1,4 +1,4 @@
-// ºìÍâÑ­¼£Ä£¿é£¬Ê¹ÓÃÒÆ¶¯Æ½¾ù·¨(¼õÈ¥¾ÉÖµ£¬¼ÓÉÏĞÂÖµ£¬×ÜÖµºÍãĞÖµ½øĞĞ±È½Ï)
+// çº¢å¤–å¾ªè¿¹æ¨¡å—ï¼Œä½¿ç”¨ç§»åŠ¨å¹³å‡æ³•(å‡å»æ—§å€¼ï¼ŒåŠ ä¸Šæ–°å€¼ï¼Œæ€»å€¼å’Œé˜ˆå€¼è¿›è¡Œæ¯”è¾ƒ)
 #include "irtracking.h"
 
 GPIO_TypeDef* IR_PORTS[8] = 
@@ -13,48 +13,48 @@ uint16_t IR_PINS[8] =
 	IRTRACKING5_Pin,IRTRACKING6_Pin,IRTRACKING7_Pin,IRTRACKING8_Pin
 };
 
-uint8_t irtracking_history[8][WINDOW_SIZE] = {0};// »¬¶¯´°¿Ú»º´æ£º[8Â·´«¸ĞÆ÷][´°¿ÚÀúÊ·Êı¾İ]
-uint8_t irtracking_sums[8] = {0};// Ã¿Ò»Â·´«¸ĞÆ÷µ±Ç°µÄ´°¿ÚÀÛ¼ÓºÍ
-uint8_t window_index = 0;// »¬¶¯´°¿ÚµÄµ±Ç°Ë÷Òı
+uint8_t irtracking_history[8][WINDOW_SIZE] = {0};// æ»‘åŠ¨çª—å£ç¼“å­˜ï¼š[8è·¯ä¼ æ„Ÿå™¨][çª—å£å†å²æ•°æ®]
+uint8_t irtracking_sums[8] = {0};// æ¯ä¸€è·¯ä¼ æ„Ÿå™¨å½“å‰çš„çª—å£ç´¯åŠ å’Œ
+uint8_t window_index = 0;// æ»‘åŠ¨çª—å£çš„å½“å‰ç´¢å¼•
 
-IR_State_Typedef irtracking_state;// °ËÂ·Ñ­¼£×´Ì¬£¬¶ÁÈ¡µ½ºÚÏßÎª1£¬Ã»ÓĞ¶Áµ½Îª0£¬´Ó×óµ½ÓÒ(x8-x1)·Ö±ğ¶ÔÓ¦°ËÂ·Ñ­¼£
-int8_t weight[8] = {-40,-25,-9,-4,4,9,25,40};// °ËÂ·Ñ­¼£Ã¿Ò»Â·µÄÈ¨ÖØ(´ÓÓÒµ½×ó¸³ÖµµÄÈ¨ÖØ)
-int irtracking_weight_sum = 0;// ¼ÓÈ¨ºÍ
-uint8_t irtracking_sensor_count = 0;// ¶ÁÈ¡µ½ºÚÏßµÄ´«¸ĞÆ÷µÄÊıÁ¿
+IR_State_Typedef irtracking_state;// å…«è·¯å¾ªè¿¹çŠ¶æ€ï¼Œè¯»å–åˆ°é»‘çº¿ä¸º1ï¼Œæ²¡æœ‰è¯»åˆ°ä¸º0ï¼Œä»å·¦åˆ°å³(x8-x1)åˆ†åˆ«å¯¹åº”å…«è·¯å¾ªè¿¹
+int8_t weight[8] = {-40,-25,-9,-4,4,9,25,40};// å…«è·¯å¾ªè¿¹æ¯ä¸€è·¯çš„æƒé‡(ä»å³åˆ°å·¦èµ‹å€¼çš„æƒé‡)
+int irtracking_weight_sum = 0;// åŠ æƒå’Œ
+uint8_t irtracking_sensor_count = 0;// è¯»å–åˆ°é»‘çº¿çš„ä¼ æ„Ÿå™¨çš„æ•°é‡
 
 
-void irtracking_GetData_task(void* param)// Ñ­¼£»ñÈ¡Êı¾İÈÎÎñ
+void irtracking_GetData_task(void* param)// å¾ªè¿¹è·å–æ•°æ®ä»»åŠ¡
 {
 	while(1)
 	{
-		uint8_t new_val;// Ñ­¼£»ñÈ¡µ½µÄĞÂÖµ
-		uint8_t final_states[8]; // Ôİ´æ×îÖÕ¼ÆËã³öµÄ 0 »ò 1
-		uint8_t current_all_bits = 0;// Ôİ´æ°ËÂ·×´Ì¬
+		uint8_t new_val;// å¾ªè¿¹è·å–åˆ°çš„æ–°å€¼
+		uint8_t final_states[8]; // æš‚å­˜æœ€ç»ˆè®¡ç®—å‡ºçš„ 0 æˆ– 1
+		uint8_t current_all_bits = 0;// æš‚å­˜å…«è·¯çŠ¶æ€
 		
 		int temp_weight_sum = 0;
 		int temp_sensor_count = 0;
 		
-        for(int i = 0; i < 8; i++)// Ñ­»·´¦Àí8Â·´«¸ĞÆ÷
+        for(int i = 0; i < 8; i++)// å¾ªç¯å¤„ç†8è·¯ä¼ æ„Ÿå™¨
         {
-            new_val = HAL_GPIO_ReadPin(IR_PORTS[i], IR_PINS[i]);// ¶ÁÈ¡µ±Ç°´«¸ĞÆ÷µÄĞÂÖµ            
-            irtracking_sums[i] -= irtracking_history[i][window_index];// ÏÈ´Ó×ÜºÍÀï¼õÈ¥¼´½«Òª±»¸²¸ÇµÄÄÇ¸ö¾ÉÖµ
-            irtracking_history[i][window_index] = new_val;// °ÑĞÂÖµ´æÈëÀúÊ·Êı×é
-            irtracking_sums[i] += new_val;// °ÑĞÂÖµ¼Óµ½×ÜºÍÀï
+            new_val = HAL_GPIO_ReadPin(IR_PORTS[i], IR_PINS[i]);// è¯»å–å½“å‰ä¼ æ„Ÿå™¨çš„æ–°å€¼
+            irtracking_sums[i] -= irtracking_history[i][window_index];// å…ˆä»æ€»å’Œé‡Œå‡å»å³å°†è¦è¢«è¦†ç›–çš„é‚£ä¸ªæ—§å€¼
+            irtracking_history[i][window_index] = new_val;// æŠŠæ–°å€¼å­˜å…¥å†å²æ•°ç»„
+            irtracking_sums[i] += new_val;// æŠŠæ–°å€¼åŠ åˆ°æ€»å’Œé‡Œ
 
-			// ¸ù¾İÀÛ¼ÓºÍÅĞ¶Ïµ±Ç°×´Ì¬
+			// æ ¹æ®ç´¯åŠ å’Œåˆ¤æ–­å½“å‰çŠ¶æ€
             if(irtracking_sums[i] > TRIGGER_THRESHOLD)
             {
-                current_all_bits |= (1 << i);// ÅĞ¶¨ÎªºÚ£¬°ÑÎ»ÖÃ1
+                current_all_bits |= (1 << i);// åˆ¤å®šä¸ºé»‘ï¼ŒæŠŠä½ç½®1
 				temp_sensor_count++;
 				temp_weight_sum += weight[i];
             }
         }
 		
-		//¸üĞÂ´°¿ÚË÷Òı
+		//æ›´æ–°çª—å£ç´¢å¼•
 		window_index++;
 		window_index %= WINDOW_SIZE;
 		
-		// ¸üĞÂÖµ
+		// æ›´æ–°å€¼
 		irtracking_state.all_bits = current_all_bits;
 		irtracking_weight_sum = temp_weight_sum;
 		irtracking_sensor_count = temp_sensor_count;
