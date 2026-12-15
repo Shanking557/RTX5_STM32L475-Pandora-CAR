@@ -33,6 +33,17 @@ void wheel_encoder_init(void)
 
 static void update_pi(Wheel *w, int target, int speed, unsigned ms)
 {
+    /* PI operates on speed along the commanded direction. Change direction
+       only after a zero-output interval, never reuse the previous integral. */
+    w->goal = target;
+    if (target == 0) {
+        w->pwm = 0;
+        w->integral = w->filtered = 0;
+        return;
+    }
+    int sign = target < 0 ? -1 : 1;
+    target *= sign;
+    speed *= sign;
     w->filtered += 0.5f * (speed - w->filtered);
     float error = (target - w->filtered) * REF_PWM / w->ref;
     float feed = (float)target * REF_PWM / w->ref;
@@ -40,7 +51,7 @@ static void update_pi(Wheel *w, int target, int speed, unsigned ms)
     float out = feed + KP * error + integral;
     if (!((out > MAX_PWM && error > 0) || (out < 0 && error < 0)))
         w->integral = integral;
-    w->pwm = out <= 0 ? 0 : out >= MAX_PWM ? MAX_PWM : (int)(out + 0.5f);
+    w->pwm = sign * (out <= 0 ? 0 : out >= MAX_PWM ? MAX_PWM : (int)(out + 0.5f));
 }
 
 void wheels_start(WheelPair *p, int target)
@@ -59,23 +70,37 @@ static int read_speed(Wheel *w, uint16_t now, int sign, unsigned ms)
     int delta = sign * (int16_t)(now - w->prev);
     w->prev = now;
     w->total += delta;
-    w->idle_ms = delta <= 0 ? w->idle_ms + ms : 0;
-    return delta * 100 / (int)ms;
+    w->idle_ms = w->goal && (w->goal > 0 ? delta <= 0 : delta >= 0) ? w->idle_ms + ms : 0;
+    w->speed = delta * 100 / (int)ms;
+    return w->speed;
 }
 
-const char *wheels_sample(WheelPair *p, int target, unsigned ms)
+const char *wheels_sample(WheelPair *p, int left, int right, unsigned ms)
 {
     if (ms < 35 || ms > 65) return "TIMING";
     int l = read_speed(&p->left, ENCODER_LEFT_TIMER->CNT, ENCODER_LEFT_SIGN, ms);
     int r = read_speed(&p->right, ENCODER_RIGHT_TIMER->CNT, ENCODER_RIGHT_SIGN, ms);
-    if (l < -2 || r < -2) return l < -2 ? "L REVERSE" : "R REVERSE";
+    if ((p->left.goal > 0 && l < -2) || (p->left.goal < 0 && l > 2)) return "L REVERSE";
+    if ((p->right.goal > 0 && r < -2) || (p->right.goal < 0 && r > 2)) return "R REVERSE";
+    if (p->left.goal * left < 0 || p->right.goal * right < 0) return "DIR CHANGE";
     if (p->left.idle_ms >= 300) return "L NO PULSES";
     if (p->right.idle_ms >= 300) return "R NO PULSES";
-    if (l > 160 || r > 160) return "OVERSPEED";
-    p->skew_ms = abs(l-r) > 40 ? p->skew_ms + ms : 0;
+    if (abs(l) > 160 || abs(r) > 160) return "OVERSPEED";
+    /* Compare with the goals applied during the interval just measured. */
+    int expected = p->left.goal - p->right.goal;
+    int gap = abs((l-r)-expected)>40;
+    if (p->left.goal*p->right.goal<0) {
+        /* A symmetric loaded pivot can be slower on both sides. Guard
+         * asymmetry and severe underspeed separately from straight motion. */
+        int mismatch = (abs(l)-abs(r))-(abs(p->left.goal)-abs(p->right.goal));
+        gap = abs(mismatch)>40 || 2*abs(l)<abs(p->left.goal) ||
+              2*abs(r)<abs(p->right.goal) || abs(l)>abs(p->left.goal)+40 ||
+              abs(r)>abs(p->right.goal)+40;
+    }
+    p->skew_ms = gap ? p->skew_ms + ms : 0;
     if (p->skew_ms >= 200) return "WHEEL GAP";
-    update_pi(&p->left, target, l, ms);
-    update_pi(&p->right, target, r, ms);
+    update_pi(&p->left, left, l, ms);
+    update_pi(&p->right, right, r, ms);
     return NULL;
 }
 

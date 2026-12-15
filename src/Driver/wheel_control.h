@@ -9,7 +9,7 @@
 typedef struct {
     uint16_t prev;
     unsigned idle_ms;
-    int total, ref, pwm;
+    int total, ref, pwm, speed, goal;
     float filtered, integral;
 } Wheel;
 
@@ -20,5 +20,5 @@ typedef struct {
 
 void wheel_encoder_init(void);
 void wheels_start(WheelPair *p, int target);
-const char *wheels_sample(WheelPair *p, int target, unsigned ms);
+const char *wheels_sample(WheelPair *p, int left, int right, unsigned ms);
 #endif

@@ -1,12 +1,17 @@
 #include "car.h"
 #include "track_rx.h"
+#include "wheel_control.h"
 
 static void row(int y, char *text)
 {
     LCD_ShowString(8, y, 224, 16, 16, text);
 }
 
-/* Set to 0 to restore the binary track/yaw display. */
+/* Gyro bench test excludes drive_task and motor_Init from this build. */
+#define GYRO_TEST 0
+#if GYRO_TEST
+#include "gyro_test.h"
+#else
 #define ADC_TEST 0
 
 #if ADC_TEST
@@ -30,30 +35,76 @@ static void draw(const TrackRx *r, int online)
     row(210,text);
 }
 #else
-static void calibration_ui(const TrackRx *r, uint32_t now, uint32_t hz, int online)
+#include "gyro_sensor.h"
+#include "line_control.h"
+
+static Panel display;
+
+static void drive_task(void *arg)
 {
-    static uint32_t pressed, sent, last, frames;
-    static int holding, locked = 1, waiting;
-    int down = HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin) == GPIO_PIN_RESET;
-    if (frames != r->cal_frames) {
-        frames = r->cal_frames;
-        last = now;
-        waiting = 0;
-    }
-    int active = frames && (now-last < hz/2);
-    if (!down) locked = holding = 0;
-    else if (!online || active || waiting) locked = 1;
-    else if (!locked) {
-        if (!holding) { pressed = now; holding = 1; }
-        if (now-pressed >= 2*hz) {
-            locked = 1;
-            sent = now;
-            waiting = track_calibrate() ? 1 : 2;
+    (void)arg;
+    static Controller c;
+    c.ui.status = "READY V7";
+    c.cal_lock = 1;
+    wheel_encoder_init();
+    motor_Stop();
+    motor_Init();
+    uint32_t tick = osKernelGetTickCount();
+    for (;;) {
+        GyroPanel g=gyro_snapshot();
+        uint32_t now=osKernelGetTickCount();
+        c.ui.imu_ok=g.ready && now-g.stamp<=30;
+        c.ui.imu_state=g.ready ? "GYRO STALE" : g.state;
+        c.ui.yaw_cd=(int)(g.angle*100.0f);
+        c.ui.dps=(int)g.rate;
+        control_step(&c,track_rx_read(),now,
+                     HAL_GPIO_ReadPin(KEY0_GPIO_Port,KEY0_Pin)==GPIO_PIN_RESET,
+                     HAL_GPIO_ReadPin(GPIOD,GPIO_PIN_9)==GPIO_PIN_RESET,Key2Press);
+        display = c.ui;
+        tick += 5;
+        if (osDelayUntil(tick) != osOK) {
+            halt_drive(&c,"TIMING");
+            display = c.ui;
+            osDelay(5);
+            tick = osKernelGetTickCount();
         }
     }
-    char text[32] = "White: hold KEY0 2s";
-    if (!online) strcpy(text,"Check UART");
-    else if (active) {
+}
+
+static void draw(const Panel *u)
+{
+    const TrackRx *r = &u->rx;
+    int online = u->online, active = u->cal, waiting = u->waiting;
+    BACK_COLOR = WHITE;
+    POINT_COLOR = u->running ? DARKBLUE : BLACK;
+    char title[32];
+    snprintf(title,sizeof(title),"%-12s %s", u->imu_ok ? u->status : u->imu_state,
+             u->measuring ? "KEY2 SAVE    " : u->running ? "KEY1 STOP    " : (!online || !u->imu_ok || active || waiting) ? "LOCKED       " : "KEY1 START   ");
+    row(6,title);
+    char text[32];
+    unsigned long secs = u->run_ms / 1000U;
+    snprintf(text,sizeof(text),"%02lu:%02lu:%02lu.%lu %s",
+             secs/3600, (secs/60)%60, secs%60, (unsigned long)(u->run_ms/100U%10U),
+             !online ? "Check UART" : u->running ? "CONTINUOUS" : "White KEY0 2s");
+    if (u->measuring) {
+        strcpy(text,"16cm forward  KEY1 cancel");
+    } else if (u->diagnostic) {
+        char bits[9];
+        for (int i=0;i<8;i++) bits[i]='0'+((u->cut_bits>>(7-i))&1);
+        bits[8]=0;
+        snprintf(text,sizeof(text),"A%d C%d E%d %s",u->advance,u->cut,u->seek_degrees,bits);
+    } else if (online && !u->running && !strcmp(u->status,"LOST")) {
+        char last[9];
+        for (int i=0;i<8;i++) last[i]='0'+((u->last_bits>>(7-i))&1);
+        last[8]=0;
+        snprintf(text,sizeof(text),"LAST %s",last);
+    } else if (!u->running) {
+        snprintf(text,sizeof(text),"KEY2 16cm  %s %d",u->measured ? "SET" : "DEF",u->axle);
+    } else if (u->seek) {
+        snprintf(text,sizeof(text),"%02lu:%02lu.%lu  A %d/%d",secs/60,secs%60,
+                 (unsigned long)(u->run_ms/100U%10U),u->advance,u->axle);
+    }
+    if (online && active) {
         switch (r->cal_state) {
         case 1: snprintf(text,sizeof(text),"WHITE: stay still %us",r->seconds); break;
         case 2: snprintf(text,sizeof(text),"SWEEP over line %us",r->seconds); break;
@@ -68,46 +119,63 @@ static void calibration_ui(const TrackRx *r, uint32_t now, uint32_t hz, int onli
             break;
         case 5: strcpy(text,"FLASH ERROR"); break;
         }
-    } else if (waiting) {
-        strcpy(text,waiting == 2 || now-sent > hz ? "NO ACK: check PA9" : "Starting...");
-        if (now-sent > 3*hz) waiting = 0;
+    } else if (online && waiting) {
+        strcpy(text,waiting == 2 ? "NO ACK: check PA9" : "Starting...");
+
     }
     char padded[32];
     snprintf(padded,sizeof(padded),"%-26.26s",text);
     POINT_COLOR = active && r->cal_state >= 4 ? RED : DARKBLUE;
-    row(180,padded);
-}
-
-static void draw(const TrackRx *r, int online)
-{
-    char text[32];
+    row(217,padded);
+    int calibrating = waiting || (active && (r->cal_state == 1 || r->cal_state == 2));
     POINT_COLOR = online ? DARKBLUE : RED;
-    row(30, online ? "RX OK     " : r->frames ? "TIMEOUT   " :
+    row(26, online ? "RX OK     " : r->frames ? "TIMEOUT   " :
             r->bytes ? "NO FRAME  " : "WAIT RX   ");
     POINT_COLOR = BLACK;
     for (unsigned i = 0; i < 8; ++i) {
         int black = (r->bits >> (7-i)) & 1;
         BACK_COLOR = !online ? LGRAYBLUE : black ? BLACK : WHITE;
         POINT_COLOR = online && black ? WHITE : BLACK;
-        LCD_ShowString(12+28*i, 76, 16, 32, 32, !online ? "-" : black ? "1" : "0");
+        LCD_ShowString(12+28*i, 66, 16, 32, 32, !online ? "-" : black ? "1" : "0");
     }
     BACK_COLOR = WHITE;
     POINT_COLOR = BLACK;
-    if (online) {
-        int mag = abs((int)r->yaw);
-        snprintf(text,sizeof(text),"Yaw %c%03d.%02d", r->yaw < 0 ? '-' : '+',mag/100,mag%100);
-    } else {
-        strcpy(text,"Yaw  ---.--");
-    }
-    LCD_ShowString(8,118,192,32,32,text);
-    LCD_ShowString(195,130,32,16,16,"deg");
-    snprintf(text,sizeof(text),"Frames %-10lu",(unsigned long)r->frames);
-    row(158,text);
+    TrackPreview p = preview(r->bits, online, calibrating);
+    if (u->imu_ok)
+        snprintf(text,sizeof(text),"G%+4d Z%+4d   ",u->yaw_cd/100,u->dps);
+    else strcpy(text,"GYRO WAIT     ");
+    LCD_ShowString(104,26,128,16,16,text);
 
-    snprintf(text,sizeof(text),"CRC %-8lu UART %-8lu",
-             (unsigned long)(r->bad_crc % 100000000U),
-             (unsigned long)(r->uart_errors % 100000000U));
-    row(202,text);
+    if (u->measuring) {
+        snprintf(text,sizeof(text),"L%+6d  R%+6d ",u->tape_l,u->tape_r);
+    } else if (u->diagnostic) {
+        snprintf(text,sizeof(text),"%-10.10s Z%+4d ",u->stop_phase,u->stop_rate);
+    } else if (u->seek) {
+        POINT_COLOR = DARKBLUE;
+        snprintf(text,sizeof(text),"%-5s %3d deg    ",u->seek < 0 ? "LEFT" : "RIGHT",u->seek_degrees);
+    } else if (p.left || p.right) {
+        int mag = abs(p.error10);
+        POINT_COLOR = DARKBLUE;
+        snprintf(text,sizeof(text),"ERR %c%d.%d  %-7s",
+                 p.error10 < 0 ? '-' : p.error10 ? '+' : ' ',mag/10,mag%10,p.turn);
+    } else {
+        POINT_COLOR = RED;
+        snprintf(text,sizeof(text),"ERR  ---  %-7s",p.turn);
+    }
+    snprintf(padded,sizeof(padded),"%-17.17s",text);
+    LCD_ShowString(12,104,216,24,24,padded);
+    POINT_COLOR = BLACK;
+    if (u->diagnostic) {
+        snprintf(text,sizeof(text),"PRE-STOP Seen%3d Mask%02X  ",u->seen_deg,(unsigned)u->seen_bits);
+        row(132,text);
+    } else row(132,"cnt/100ms  L         R   ");
+    snprintf(text,sizeof(text),"Goal  %3d    %3d",u->diagnostic ? u->stop_gl : u->left,
+             u->diagnostic ? u->stop_gr : u->right);
+    LCD_ShowString(12,151,216,24,24,text);
+    if (u->diagnostic) snprintf(text,sizeof(text),"Real  %3d    %3d",u->stop_l,u->stop_r);
+    else if (u->running) snprintf(text,sizeof(text),"Real  %3d    %3d",u->actual_l,u->actual_r);
+    else strcpy(text,"Real  ---    ---");
+    LCD_ShowString(12,180,216,24,24,text);
 }
 
 #endif
@@ -123,17 +191,34 @@ void test_task(void *arg)
     row(6,"TRACK ADC   /    MOTOR OFF");
     LCD_ShowString(112,30,120,16,16,"PA9/10 115200");
 #else
-    row(6,"TRACK RX    /    MOTOR OFF");
-    LCD_ShowString(104,30,136,16,16,"PA10  115200");
+    row(6,"Starting...");
     for (int i=0; i<8; ++i) {
         char name[] = {'S', (char)('8'-i), 0};
-        LCD_ShowString(12+28*i,54,16,16,16,name);
+        LCD_ShowString(12+28*i,46,16,16,16,name);
     }
 
 #endif
     track_rx_start();
     track_request_mode(ADC_TEST);
     uint32_t hz = osKernelGetTickFreq();
+#if !ADC_TEST
+    static const osThreadAttr_t attr = {
+        .name="LineControl", .priority=osPriorityHigh, .stack_size=3072
+    };
+    display.status = display.imu_state = "WAIT";
+    if (hz != 1000 || !gyro_start_task() || !osThreadNew(drive_task,NULL,&attr)) {
+        motor_Stop();
+        row(6,"INIT ERROR / MOTOR OFF");
+        osThreadExit();
+    }
+    for (;;) {
+        int32_t lock = osKernelLock();
+        Panel snapshot = display;
+        osKernelRestoreLock(lock);
+        draw(&snapshot);
+        osDelay(50);
+    }
+#else
     uint32_t last = 0, seen = 0, request = osKernelGetTickCount();
     for (;;) {
         TrackRx r = track_rx_read();
@@ -149,10 +234,9 @@ void test_task(void *arg)
             request = now;
         }
         draw(&r, online);
-#if !ADC_TEST
-        calibration_ui(&r,now,hz,online);
-#endif
         osDelay((hz+19U)/20U);
     }
+#endif
 }
 
+#endif /* GYRO_TEST */

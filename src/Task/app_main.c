@@ -59,15 +59,14 @@ void usSleep(uint32_t us)
 void app_main (void *argument) 
 {
 	LED_Initialize();// LED初始化
-    /* RX-only test: never start TIM15. Hold both motor PWM inputs low. */
-    GPIO_InitTypeDef pins = {0};
-    pins.Pin = PWMA_Pin | PWMB_Pin;
-    pins.Mode = GPIO_MODE_OUTPUT_PP;
-    pins.Pull = GPIO_NOPULL;
-    pins.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_WritePin(GPIOB, pins.Pin, GPIO_PIN_RESET);
-    HAL_GPIO_Init(GPIOB, &pins);
-	motor_control.motor_state = MOTOR_State_Stop;
+    /* Cube has routed PB14/PB15 to TIM15 with both pulses zero. */
+    motor_Stop();
+    GPIO_InitTypeDef key = {0};
+    key.Pin = GPIO_PIN_9 | GPIO_PIN_10;
+    key.Mode = GPIO_MODE_INPUT;
+    key.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(GPIOD, &key);
+    motor_control.motor_state = MOTOR_State_Stop;
 	pid_Init(&pid_motor,0.4,0,0,25);// 底盘电机pid参数初始化
 	
 	LCD_writer = osSemaphoreNew(1, 1, NULL);
@@ -82,7 +81,7 @@ void app_main (void *argument)
 	//	osThreadNew(ICM_20608_com, NULL, NULL);
 	//	osThreadNew(ICM_20608_view, NULL, NULL);
 	
-    // KEY0 and all motion tasks remain disabled.
+    // Only the line test owns the keys and motor output.
     osThreadNew(buzzer_control_task,NULL,NULL);
     osThreadNew(test_task,NULL,NULL);// 测试任务
 	
